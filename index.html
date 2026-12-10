@@ -342,7 +342,67 @@
     </div>
   </article>
 
-  <article class="wrap wrap--wide feature feature--flip" aria-labelledby="f-flows">
+  <article class="wrap wrap--wide feature feature--flip" aria-labelledby="f-filter">
+    <div class="feature__text">
+      <h3 id="f-filter">Filtering and the predicate editor</h3>
+      <p>Hide events by type, process or path without losing them, or drop events while recording. Or filter with a predicate: View, Predicate Editor.</p>
+      <ul class="ticks">
+        <li>Right click any event to filter on its path, event type or user, or to show its process tree.</li>
+        <li>The editor checks the predicate as you type and suggests keys, related events and saved predicates.</li>
+      </ul>
+      <figure class="feature__inset">
+        <picture>
+          <source type="image/avif" srcset="assets/img/app/context-menu.avif">
+          <img src="assets/img/app/context-menu.png" width="1100" height="660" loading="lazy" decoding="async"
+               alt="The right-click menu on plutil in the Process table: Event metadata, filters for its target path, event type and user, Only and Full tree selections, and Mute and Unsubscribe.">
+        </picture>
+      </figure>
+    </div>
+    <div class="feature__media" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Filtering views">
+        <button type="button" role="tab" id="t-pred" aria-controls="p-pred" aria-selected="true">Predicate editor</button>
+        <button type="button" role="tab" id="t-filt" aria-controls="p-filt" aria-selected="false" tabindex="-1">Filters</button>
+      </div>
+      <div role="tabpanel" id="p-pred" aria-labelledby="t-pred">
+        <div class="clip" data-clip="the predicate editor clip">
+          <picture class="clip__poster">
+            <source type="image/avif" media="(max-width: 700px)" srcset="assets/video/predicate-sm-poster.avif">
+            <source type="image/avif" srcset="assets/video/predicate-poster.avif">
+            <img src="assets/video/predicate-poster.jpg" width="1600" height="966" loading="lazy" decoding="async"
+                 alt="The predicate editor beside the event table. A predicate is typed with suggestions and live checking: process path ends with /curl, or executable name begins with a period. Applying it leaves 28 of 764 events: curl's connections and file events, and the exec of the hidden .fontd.">
+          </picture>
+          <video class="clip__video" width="1600" height="966" muted loop playsinline preload="none" aria-hidden="true">
+            <source media="(max-width: 700px)" src="assets/video/predicate-sm-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.B0"'>
+            <source media="(max-width: 700px)" src="assets/video/predicate-sm.mp4" type='video/mp4; codecs="avc1.64001F"'>
+            <source src="assets/video/predicate-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"'>
+            <source src="assets/video/predicate.mp4" type='video/mp4; codecs="avc1.640028"'>
+          </video>
+          <div class="clip__controls">
+            <button type="button" class="clip__button clip__expand" hidden>
+              <svg class="clip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+            <button type="button" class="clip__button clip__toggle" hidden>
+              <svg class="clip__icon clip__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
+              <svg class="clip__icon clip__icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13 8z"/></svg>
+              <span data-clip-label>Pause</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-filt" aria-labelledby="t-filt" hidden>
+        <button type="button" class="shot" data-zoom="assets/img/app/filters.avif" aria-label="View Filters full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/filters-1200.avif 1200w, assets/img/app/filters.avif 2256w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/filters.png" width="2256" height="1666" loading="lazy" decoding="async"
+                 alt="The Filters sheet: artifact filtering by path, user or event type, indicators, an applied predicate, and recording filters, which drop events before they're recorded.">
+          </picture>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <article class="wrap wrap--wide feature" aria-labelledby="f-flows">
     <div class="feature__text">
       <h3 id="f-flows">Network flows</h3>
       <p><code>new_flow</code> and <code>flow_closed</code> records of the connections each process opens and closes, read from the kernel's network statistics, with hosts, URLs and byte counts.</p>
@@ -363,7 +423,7 @@
     </figure>
   </article>
 
-  <article class="wrap wrap--wide feature" aria-labelledby="f-xprotect">
+  <article class="wrap wrap--wide feature feature--flip" aria-labelledby="f-xprotect">
     <div class="feature__text">
       <h3 id="f-xprotect">XProtect scans</h3>
       <p>Each Mach-O file or script a process writes, and each script an exec runs, is scanned with the YARA rules in this Mac's XProtect. The close, rename or exec carries the result as <code>yara_scan</code>.</p>
@@ -401,7 +461,7 @@
     </div>
   </article>
 
-  <article class="wrap wrap--wide feature feature--flip" aria-labelledby="f-facts">
+  <article class="wrap wrap--wide feature" aria-labelledby="f-facts">
     <div class="feature__text">
       <h3 id="f-facts">Event Facts</h3>
       <p>Double click any event for its metadata, script, property list, correlated events, process group and JSON. The sidebar shows the process's lineage: click any process to open its facts.</p>
@@ -462,7 +522,7 @@
     </div>
   </article>
 
-  <article class="wrap wrap--wide feature" aria-labelledby="f-indicators">
+  <article class="wrap wrap--wide feature feature--flip" aria-labelledby="f-indicators">
     <div class="feature__text">
       <h3 id="f-indicators">Indicators</h3>
       <p>Predicates that point out events worth a look. 48 ship by default, each with a severity and an ATT&amp;CK tactic. Change Mac Monitor's own or write your own.</p>
@@ -510,7 +570,7 @@
     </div>
   </article>
 
-  <article class="wrap wrap--wide feature feature--flip" aria-labelledby="f-noise">
+  <article class="wrap wrap--wide feature" aria-labelledby="f-noise">
     <div class="feature__text">
       <h3 id="f-noise">Subscriptions and path muting</h3>
       <p>Change what you subscribe to on the fly, and mute paths at the API level with <code>es_mute_path</code> and every <code>ES_MUTE_PATH_TYPE</code>.</p>
@@ -542,66 +602,6 @@
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
             <img src="assets/img/app/settings-path-muting.png" width="2224" height="1634" loading="lazy" decoding="async"
                  alt="Settings, Path Muting: mutes grouped by mute type, each path with the events it mutes.">
-          </picture>
-        </button>
-      </div>
-    </div>
-  </article>
-
-  <article class="wrap wrap--wide feature" aria-labelledby="f-filter">
-    <div class="feature__text">
-      <h3 id="f-filter">Filtering and the predicate editor</h3>
-      <p>Hide events by type, process or path without losing them, or drop events while recording. Or filter with a predicate: View, Predicate Editor.</p>
-      <ul class="ticks">
-        <li>Right click any event to filter on its path, event type or user, or to show its process tree.</li>
-        <li>The editor checks the predicate as you type and suggests keys, related events and saved predicates.</li>
-      </ul>
-      <figure class="feature__inset">
-        <picture>
-          <source type="image/avif" srcset="assets/img/app/context-menu.avif">
-          <img src="assets/img/app/context-menu.png" width="1100" height="660" loading="lazy" decoding="async"
-               alt="The right-click menu on plutil in the Process table: Event metadata, filters for its target path, event type and user, Only and Full tree selections, and Mute and Unsubscribe.">
-        </picture>
-      </figure>
-    </div>
-    <div class="feature__media" data-tabs>
-      <div class="tabs__list" role="tablist" aria-label="Filtering views">
-        <button type="button" role="tab" id="t-pred" aria-controls="p-pred" aria-selected="true">Predicate editor</button>
-        <button type="button" role="tab" id="t-filt" aria-controls="p-filt" aria-selected="false" tabindex="-1">Filters</button>
-      </div>
-      <div role="tabpanel" id="p-pred" aria-labelledby="t-pred">
-        <div class="clip" data-clip="the predicate editor clip">
-          <picture class="clip__poster">
-            <source type="image/avif" media="(max-width: 700px)" srcset="assets/video/predicate-sm-poster.avif">
-            <source type="image/avif" srcset="assets/video/predicate-poster.avif">
-            <img src="assets/video/predicate-poster.jpg" width="1600" height="966" loading="lazy" decoding="async"
-                 alt="The predicate editor beside the event table. A predicate is typed with suggestions and live checking: process path ends with /curl, or executable name begins with a period. Applying it leaves 28 of 764 events: curl's connections and file events, and the exec of the hidden .fontd.">
-          </picture>
-          <video class="clip__video" width="1600" height="966" muted loop playsinline preload="none" aria-hidden="true">
-            <source media="(max-width: 700px)" src="assets/video/predicate-sm-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.B0"'>
-            <source media="(max-width: 700px)" src="assets/video/predicate-sm.mp4" type='video/mp4; codecs="avc1.64001F"'>
-            <source src="assets/video/predicate-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"'>
-            <source src="assets/video/predicate.mp4" type='video/mp4; codecs="avc1.640028"'>
-          </video>
-          <div class="clip__controls">
-            <button type="button" class="clip__button clip__expand" hidden>
-              <svg class="clip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            </button>
-            <button type="button" class="clip__button clip__toggle" hidden>
-              <svg class="clip__icon clip__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
-              <svg class="clip__icon clip__icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13 8z"/></svg>
-              <span data-clip-label>Pause</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div role="tabpanel" id="p-filt" aria-labelledby="t-filt" hidden>
-        <button type="button" class="shot" data-zoom="assets/img/app/filters.avif" aria-label="View Filters full size">
-          <picture>
-            <source type="image/avif" srcset="assets/img/app/filters-1200.avif 1200w, assets/img/app/filters.avif 2256w"
-                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
-            <img src="assets/img/app/filters.png" width="2256" height="1666" loading="lazy" decoding="async"
-                 alt="The Filters sheet: artifact filtering by path, user or event type, indicators, an applied predicate, and recording filters, which drop events before they're recorded.">
           </picture>
         </button>
       </div>
