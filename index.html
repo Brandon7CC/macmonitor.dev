@@ -193,7 +193,7 @@
   <div class="wrap wrap--wide cli">
     <div class="cli__text">
       <h2 id="cli-title">Stream it from a terminal</h2>
-      <p><code>macmonitor</code> streams events to a terminal or a pipe while Mac Monitor keeps recording: text on a terminal, JSONL when piped. They're the same records as Export telemetry, a superset of <code>eslogger</code>'s, so a tool that reads <code>eslogger</code> output reads them too, such as Jaron Bradley's <a href="https://www.jamf.com/resources/videos/visualizing-endpoint-security-using-apples-2d-game-framework-jnuc-2023/">SpriteTree</a>. Narrow a stream by process, signing ID, target path, any string or a predicate on the record, and stop it after a time or a count.</p>
+      <p><code>macmonitor</code> streams events to a terminal or a pipe while Mac Monitor keeps recording: text on a terminal, JSONL when piped. They're the same records as Export telemetry, a superset of <code>eslogger</code>'s, so a tool that reads <code>eslogger</code> output reads them too, such as Jaron Bradley's <a href="https://themittenmac.com/tools">SpriteTree</a>. Narrow a stream by process, signing ID, target path, any string or a predicate on the record, and stop it after a time or a count.</p>
       <ul class="commands">
         <li class="copy-field" data-copy="sudo macmonitor stream exec fork exit"><code>sudo macmonitor stream exec fork exit</code><button type="button" class="copy-field__button" aria-label="Copy: stream exec, fork and exit">Copy</button></li>
         <li class="copy-field" data-copy="sudo macmonitor stream new_flow flow_closed"><code>sudo macmonitor stream new_flow flow_closed</code><button type="button" class="copy-field__button" aria-label="Copy: stream network flows">Copy</button></li>
