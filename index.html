@@ -1,0 +1,731 @@
+<!doctype html>
+<!--
+  macmonitor.dev home page
+  Follows the README: overview, install, command line, features, telemetry schema.
+  Every picture and clip is a capture of Mac Monitor 3.3 running on macOS 27.
+  Clips are muted loops: HEVC with an H.264 fallback, smaller files for phones.
+  Author: Brandon Dalton
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Mac Monitor: ProcMon for macOS</title>
+<meta name="description" content="Mac Monitor is ProcMon for macOS: Endpoint Security (ES) events, network flows and XProtect scans for security research and malware triage. Free and open source, it enriches each event and ties it to the process that caused it.">
+<link rel="canonical" href="https://macmonitor.dev/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090E1A">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://macmonitor.dev/">
+<meta property="og:title" content="Mac Monitor: ProcMon for macOS">
+<meta property="og:description" content="Endpoint Security (ES) events, network flows and XProtect scans for security research and malware triage.">
+<meta property="og:image" content="https://macmonitor.dev/assets/img/app/main-trace.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="886">
+<meta property="og:image:alt" content="Mac Monitor's event and process tables filtered to font, showing a fake font installer's curl, codesign and osascript, with its hidden .fontd executable marked orange for the indicators it matched.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mac Monitor","operatingSystem":"macOS 13.1 or later","applicationCategory":"SecurityApplication","softwareVersion":"3.3.0","license":"https://opensource.org/license/bsd-3-clause","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/Brandon7CC/mac-monitor/releases/latest","author":{"@type":"Person","name":"Brandon Dalton","url":"https://github.com/Brandon7CC"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap wrap--wide site-header__bar">
+    <a class="brand" href="#top" aria-label="Mac Monitor home">
+      <img src="assets/img/icon256.png" alt="" width="28" height="28">
+      <span>Mac Monitor</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#install">Install</a></li>
+        <li><a href="#cli">Command line</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#schema">Schema</a></li>
+        <li><a href="#research">Research</a></li>
+      </ul>
+    </nav>
+    <ul class="logo-links">
+      <li><a href="https://github.com/Brandon7CC/mac-monitor" aria-label="Mac Monitor on GitHub" title="GitHub"><svg class="logo-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+      <li><a href="https://formulae.brew.sh/cask/mac-monitor" aria-label="Mac Monitor on Homebrew" title="Homebrew"><svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.938 0a.214.214 0 0 0-.206.156c-.316 1.104.179 2.15.838 2.935.153.181.313.347.476.501a2.039 2.039 0 0 0-.665.02c-1.184.233-2.193.985-2.74 2.532a3.893 3.893 0 0 0-.2 1.466 1.565 1.565 0 0 0-1.156 1.504 1.59 1.59 0 0 0 1.227 1.541l.026 12.046c0 .195.1.377.264.482a.214.214 0 0 0 .008.005c.537.31 2.047.812 5.21.812 3.238 0 4.7-.678 5.181-1.04a.214.214 0 0 0 .008-.007.571.571 0 0 0 .206-.439c.002-.344.002-1.136.002-1.604a.143.143 0 0 1 .147-.144c.397.006.869.006 1.318.005a1.826 1.826 0 0 0 1.832-1.825v-5.804a1.826 1.826 0 0 0-1.825-1.826H16.56a.14.14 0 0 1-.143-.144V10.6h.007v-.001a1.573 1.573 0 0 0 1.356-1.556c0-.816-.627-1.489-1.424-1.563-.025-1.438-.437-2.126-.736-2.58a.214.214 0 0 0-.005-.007c-.364-.51-1.193-1.282-2.275-1.316-.503-.016-.842.124-1.125.254-.217.1-.42.177-.67.22.002-1.286.945-1.981.945-1.981a.214.214 0 0 0 .05-.298s-.087-.122-.21-.26c-.121-.136-.269-.294-.47-.378a.214.214 0 0 0-.079-.017.214.214 0 0 0-.145.055 4.308 4.308 0 0 0-.875 1.101 3.420 3.420 0 0 0-.133.273 3.497 3.497 0 0 0-.381-.846C9.794.978 9.063.436 8.017.016A.214.214 0 0 0 7.939 0zm.156.524c.85.378 1.43.83 1.79 1.403.274.438.426.962.484 1.584a3.07 3.070 0 0 0-.012.462 6.897 6.897 0 0 1-.168-.052 5.487 5.487 0 0 1-1.29-1.106c-.551-.657-.935-1.46-.804-2.291zM11.8 1.618c.07.054.141.101.212.18.034.039.032.04.058.073-.332.308-1.07 1.144-.952 2.453a.214.214 0 0 0 .222.195c.469-.017.782-.172 1.056-.299.273-.126.508-.228.931-.214.875.027 1.639.715 1.939 1.134.295.449.65 1 .663 2.36a1.66 1.66 0 0 0-.41.142 1.938 1.938 0 0 0-1.77-1.16 1.94 1.94 0 0 0-1.87 1.448 1.783 1.783 0 0 0-1.356-.64c-.484 0-.91.205-1.233.517a1.873 1.873 0 0 0-1.85-1.625c-.649 0-1.218.335-1.552.84a3.1 3.1 0 0 1 .157-.735c.51-1.437 1.355-2.045 2.42-2.254.367-.073.664-.011.99.095.325.106.671.262 1.094.342a.214.214 0 0 0 .252-.245c-.112-.67.073-1.266.336-1.744a3.71 3.71 0 0 1 .663-.863zM7.44 6.611a1.442 1.442 0 0 1 1.363 1.925.214.214 0 0 0 .168.283h.005a.214.214 0 0 0 .238-.146 1.373 1.373 0 0 1 2.613-.01.214.214 0 0 0 .417-.09 1.509 1.509 0 0 1 1.504-1.664c.678 0 1.249.445 1.442 1.056a.214.214 0 0 0 .259.143l.15-.04a.214.214 0 0 0 .051-.02 1.139 1.139 0 0 1 1.702.995 1.14 1.14 0 0 1-.985 1.131.214.214 0 0 0-.001 0 2.215 2.215 0 0 0-.485.126 10.65 10.65 0 0 1-1.176.365.214.214 0 0 0-.162.186 1.276 1.276 0 0 1-.146.478 2.070 2.070 0 0 0-.239 1.111l.001.151a.438.438 0 0 1-.16.36.665.665 0 0 1-.43.14.586.586 0 0 1-.588-.59.803.803 0 0 0-.38-.681.214.214 0 0 0-.002-.002c-.24-.145-.43-.37-.532-.636a.214.214 0 0 0-.207-.138 19.469 19.469 0 0 1-5.37-.6l-.003-.002a9.007 9.007 0 0 0-.838-.194h.003a1.16 1.16 0 0 1-.937-1.134c0-.619.488-1.118 1.101-1.140a.214.214 0 0 0 .204-.176 1.443 1.443 0 0 1 1.42-1.187zm8.549 4.106v.455c0 .314.259.573.572.573h1.329a1.397 1.397 0 0 1 1.397 1.397v5.804a1.396 1.396 0 0 1-1.402 1.396.214.214 0 0 0-.002 0c-.448.002-.918 0-1.31-.005a.573.573 0 0 0-.584.573c0 .468 0 1.262-.002 1.603a.214.214 0 0 0 0 .001c0 .042-.019.08-.05.107-.346.26-1.75.95-4.915.95-3.107 0-4.587-.52-4.99-.752a.143.143 0 0 1-.065-.118l-.025-11.955c.145.033.288.07.431.11a.214.214 0 0 0 .003 0c.115.031.246.064.383.097v10.37c0 .129.069.247.18.31.453.217 1.767.732 4.071.732 2.32 0 3.595-.626 4.022-.884a.357.357 0 0 0 .164-.3l.001-10.21c.267-.075.531-.158.792-.254zm-7.99.894a.493.493 0 0 1 .494.493v8.578a.493.493 0 0 1-.493.493.493.493 0 0 1-.494-.493v-8.578A.493.493 0 0 1 8 11.611zm8.652 1.14a.663.663 0 0 0-.662.662v5.208a.663.663 0 0 0 .662.662h1.14a.663.663 0 0 0 .662-.662v-5.209a.663.663 0 0 0-.662-.662zm0 .428h1.14a.233.233 0 0 1 .233.233v5.21a.233.233 0 0 1-.233.232h-1.14a.233.233 0 0 1-.233-.233v-5.209a.233.233 0 0 1 .233-.233z"/></svg></a></li>
+    </ul>
+    <a class="button button--small" href="https://github.com/Brandon7CC/mac-monitor/releases/latest/download/Mac-Monitor.pkg">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Welcome: what Mac Monitor is, and the app itself -->
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__intro">
+    <img class="hero__icon" src="assets/img/icon512.png" alt="" width="96" height="96">
+    <h1 id="hero-title">ProcMon for macOS</h1>
+    <p class="lede">Endpoint Security (ES) events, network flows and XProtect scans for security research and malware triage.</p>
+    <p class="lede lede--detail">Mac Monitor records and enriches up to 52 event types, depending on your version of macOS, from process, file, memory and XPC events to logins, authorization, privacy changes and background items, and helps you surface only the ones that matter.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/Brandon7CC/mac-monitor/releases/latest/download/Mac-Monitor.pkg">Download Mac Monitor 3.3</a>
+      <div class="copy-field" data-copy="brew install --cask mac-monitor">
+        <code>brew install --cask mac-monitor</code>
+        <button type="button" class="copy-field__button" aria-label="Copy the Homebrew command">Copy</button>
+      </div>
+    </div>
+    <p class="fineprint">Free and open source. macOS 13.1 or later, Apple silicon or Intel.</p>
+  </div>
+
+  <figure class="wrap wrap--wide stage" aria-labelledby="stage-caption">
+    <div class="clip clip--screen" data-clip="the trace clip">
+      <picture class="clip__poster">
+        <source type="image/avif" media="(max-width: 700px)" srcset="assets/video/trace-sm-poster.avif">
+        <source type="image/avif" srcset="assets/video/trace-poster.avif">
+        <img src="assets/video/trace-poster.jpg" width="1920" height="1160" fetchpriority="high" decoding="async"
+             alt="A recording of Mac Monitor. Start begins a trace and events stream into the table while a fake font installer runs. Filtering to .fontd leaves the installer's hidden executable, marked orange for the indicators it matched. A double click opens its Event Facts, with its lineage from Terminal through zsh, and the indicators popover lists Hidden Mach-O executed and New executable, both medium severity.">
+      </picture>
+      <video class="clip__video" width="1920" height="1160" muted loop playsinline preload="none" aria-hidden="true">
+        <source media="(max-width: 700px)" src="assets/video/trace-sm-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.B0"'>
+        <source media="(max-width: 700px)" src="assets/video/trace-sm.mp4" type='video/mp4; codecs="avc1.64001F"'>
+        <source src="assets/video/trace-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.B0"'>
+        <source src="assets/video/trace.mp4" type='video/mp4; codecs="avc1.640032"'>
+      </video>
+      <div class="clip__controls">
+        <button type="button" class="clip__button clip__expand" hidden>
+          <svg class="clip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <button type="button" class="clip__button clip__toggle" hidden>
+          <svg class="clip__icon clip__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
+          <svg class="clip__icon clip__icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13 8z"/></svg>
+          <span data-clip-label>Pause</span>
+        </button>
+      </div>
+    </div>
+    <figcaption id="stage-caption">A trace of a fake font installer, recorded on macOS 27. Filter to its hidden executable, then open Event Facts to see the indicators it matched.</figcaption>
+  </figure>
+
+  <aside class="wrap talk" aria-label="Conference talk">
+    <p><strong>Introducing the Next Generation of Mac Monitor</strong>, from Objective by the Sea v8.0.</p>
+    <p class="talk__links">
+      <a href="https://www.youtube.com/watch?v=h_i_H6RzzHA">Watch the talk</a>
+      <a href="https://swiftlydetecting-conferences.s3.us-west-2.amazonaws.com/public/2025/OBTSv8/Introducing+the+Next+Generation+of+Mac+Monitor.pdf">Read the slides</a>
+    </p>
+  </aside>
+</section>
+
+<!-- Install -->
+<section id="install" class="section" aria-labelledby="install-title">
+  <div class="wrap section__head">
+    <h2 id="install-title">Easy install</h2>
+    <p>Homebrew or the notarized installer package, then two approvals that every Endpoint Security tool needs.</p>
+  </div>
+  <div class="wrap install">
+    <div class="install__get">
+      <h3>Get it</h3>
+      <ul class="commands">
+        <li class="copy-field" data-copy="brew install --cask mac-monitor"><code>brew install --cask mac-monitor</code><button type="button" class="copy-field__button" aria-label="Copy the Homebrew command">Copy</button></li>
+      </ul>
+      <p>Or download <a href="https://github.com/Brandon7CC/mac-monitor/releases/latest/download/Mac-Monitor.pkg">Mac-Monitor.pkg</a> from the <a href="https://github.com/Brandon7CC/mac-monitor/releases">releases</a>.</p>
+      <dl class="specs">
+        <div><dt>macOS</dt><dd>13.1 Ventura or later</dd></div>
+        <div><dt>Processor</dt><dd>Apple silicon recommended, Intel works too</dd></div>
+        <div><dt>Memory</dt><dd>4 GB or more</dd></div>
+      </dl>
+    </div>
+    <div class="install__steps">
+      <h3>Approve and start</h3>
+      <ol class="steps">
+        <li>Open Mac Monitor and select <strong>Allow</strong> when macOS asks about its System Extension.</li>
+        <li>Turn on <strong>Full Disk Access</strong> for Mac Monitor Security Extension in System Settings.
+          <details class="steps__more">
+            <summary>On macOS 27.3 or later</summary>
+            <ol>
+              <li>In System Settings, Privacy &amp; Security, click <strong>Full Disk Access</strong>.</li>
+              <li>Turn on <strong>Mac Monitor Security Extension</strong>.</li>
+              <li>Click <strong>Bypass System Protections</strong>. Choosing folders doesn't give Endpoint Security what it needs.</li>
+              <li>Click <strong>OK</strong> beside each item, then <strong>Turn On Full Disk Access</strong>.</li>
+              <li>Enter your password.</li>
+            </ol>
+          </details>
+        </li>
+        <li>Select <strong>Start</strong>. That's it.</li>
+      </ol>
+      <p class="install__note">Managed Macs: a device management service can allow the Security Extension and Full Disk Access for you with <a href="https://github.com/Brandon7CC/mac-monitor/blob/main/Profiles/Mac-Monitor.mobileconfig"><code>Mac-Monitor.mobileconfig</code></a>. See <a href="https://github.com/Brandon7CC/mac-monitor/wiki/Managed-Deployment">managed deployment</a>.</p>
+      <p class="install__note">Updates: Settings, General, <strong>Check Now</strong>.</p>
+    </div>
+  </div>
+  <div class="wrap disclosures">
+    <details>
+      <summary>What gets installed</summary>
+      <dl class="specs specs--wide">
+        <div><dt>App</dt><dd><code>/Applications/Mac Monitor.app</code> (<code>com.swiftlydetecting.agent</code>)</dd></div>
+        <div><dt>Security Extension</dt><dd><code>com.swiftlydetecting.agent.securityextension</code></dd></div>
+        <div><dt>Command line tool</dt><dd>Inside the app, linked to <code>/usr/local/bin/macmonitor</code> if you install it from Settings</dd></div>
+        <div><dt>Saved sets</dt><dd><code>mutes.json</code> and <code>indicators.json</code> in <code>/Library/Application Support/com.swiftlydetecting.agent.securityextension/</code></dd></div>
+      </dl>
+    </details>
+    <details>
+      <summary>Uninstall</summary>
+      <p>Delete the app in the Finder and authenticate to remove the System Extension. Or run <code>Mac Monitor.app/Contents/SharedSupport/uninstall.sh</code>, which also removes the saved sets and the <code>macmonitor</code> link.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ProcMon on Windows next to Mac Monitor, from the OBTS v8 slides -->
+<section class="section compare" aria-label="ProcMon and Mac Monitor">
+  <figure class="wrap compare__figure">
+    <button type="button" class="shot" data-zoom="assets/img/app/procmon-compare.avif" aria-label="View the ProcMon and Mac Monitor comparison full size">
+      <picture>
+        <source type="image/avif" srcset="assets/img/app/procmon-compare-1200.avif 1200w, assets/img/app/procmon-compare.avif 3120w"
+                sizes="(max-width: 899.98px) 92vw, 1040px">
+        <img src="assets/img/app/procmon-compare.png" width="3120" height="1348" loading="lazy" decoding="async"
+             alt="Two windows side by side. On the left, Sysinternals Process Monitor on Windows lists file and process operations, with Event Properties open on a Process Start of msedge.exe showing its parent PID, command line, current directory and environment. On the right, Mac Monitor lists Endpoint Security events, with Event Facts open on an exec of launchctl by GoogleUpdater showing its lineage, command line, working directory and code signing details.">
+      </picture>
+    </button>
+    <figcaption>ProcMon on Windows and Mac Monitor on macOS, from the slides of <a href="https://swiftlydetecting-conferences.s3.us-west-2.amazonaws.com/public/2025/OBTSv8/Introducing+the+Next+Generation+of+Mac+Monitor.pdf">Introducing the Next Generation of Mac Monitor</a>.</figcaption>
+  </figure>
+</section>
+
+<!-- Command line -->
+<section id="cli" class="section" aria-labelledby="cli-title">
+  <div class="wrap wrap--wide cli">
+    <div class="cli__text">
+      <h2 id="cli-title">Stream it from a terminal</h2>
+      <p><code>macmonitor</code> streams events to a terminal or a pipe while Mac Monitor keeps recording: text on a terminal, JSONL when piped. They're the same records as Export telemetry, a superset of <code>eslogger</code>'s, so a tool that reads <code>eslogger</code> output reads them too, such as Jaron Bradley's <a href="https://www.jamf.com/resources/videos/visualizing-endpoint-security-using-apples-2d-game-framework-jnuc-2023/">SpriteTree</a>. Narrow a stream by process, signing ID, target path, any string or a predicate on the record, and stop it after a time or a count.</p>
+      <ul class="commands">
+        <li class="copy-field" data-copy="sudo macmonitor stream exec fork exit"><code>sudo macmonitor stream exec fork exit</code><button type="button" class="copy-field__button" aria-label="Copy: stream exec, fork and exit">Copy</button></li>
+        <li class="copy-field" data-copy="sudo macmonitor stream new_flow flow_closed"><code>sudo macmonitor stream new_flow flow_closed</code><button type="button" class="copy-field__button" aria-label="Copy: stream network flows">Copy</button></li>
+        <li class="copy-field" data-copy="sudo macmonitor stream close exec --yara-scan"><code>sudo macmonitor stream close exec --yara-scan</code><button type="button" class="copy-field__button" aria-label="Copy: stream with XProtect scans">Copy</button></li>
+        <li class="copy-field" data-copy="sudo macmonitor stream --indicator 'Property list modified'"><code>sudo macmonitor stream --indicator 'Property list modified'</code><button type="button" class="copy-field__button" aria-label="Copy: stream one indicator's events">Copy</button></li>
+        <li class="copy-field" data-copy="sudo macmonitor stream --json --predicate 'indicators.@count &gt; 0'"><code>sudo macmonitor stream --json --predicate 'indicators.@count &gt; 0'</code><button type="button" class="copy-field__button" aria-label="Copy: stream only indicator hits as JSON">Copy</button></li>
+        <li class="copy-field" data-copy="sudo macmonitor indicators import my-indicators.json"><code>sudo macmonitor indicators import my-indicators.json</code><button type="button" class="copy-field__button" aria-label="Copy: import your own indicators">Copy</button></li>
+        <li class="copy-field" data-copy="sudo macmonitor stream exec --target '/curl$' --for 10m"><code>sudo macmonitor stream exec --target '/curl$' --for 10m</code><button type="button" class="copy-field__button" aria-label="Copy: stream curl's execs for ten minutes">Copy</button></li>
+        <li class="copy-field" data-copy="sudo macmonitor stream exec --predicate 'ANY event.exec.args CONTAINS[c] &quot;token&quot;'"><code>sudo macmonitor stream exec --predicate 'ANY event.exec.args CONTAINS[c] "token"'</code><button type="button" class="copy-field__button" aria-label="Copy: stream execs whose arguments contain token">Copy</button></li>
+        <li class="copy-field" data-copy="macmonitor status"><code>macmonitor status</code><button type="button" class="copy-field__button" aria-label="Copy: show versions and readiness">Copy</button></li>
+        <li class="copy-field" data-copy="macmonitor validate trace.jsonl"><code>macmonitor validate trace.jsonl</code><button type="button" class="copy-field__button" aria-label="Copy: validate a trace">Copy</button></li>
+      </ul>
+      <p class="fineprint">Install it from Settings, Command Line, which also has switches, off by default, to stream and to change mutes and indicators without <code>sudo</code>. <code>macmonitor status</code> shows the versions and what the Security Extension still needs, and exits nonzero until it's ready. <code>macmonitor help &lt;command&gt;</code> covers every option.</p>
+    </div>
+    <figure class="cli__shot" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Command line examples">
+        <button type="button" role="tab" id="t-cli" aria-controls="p-cli" aria-selected="true">Stream</button>
+        <button type="button" role="tab" id="t-cli-json" aria-controls="p-cli-json" aria-selected="false">JSON hits</button>
+        <button type="button" role="tab" id="t-cli-indicator" aria-controls="p-cli-indicator" aria-selected="false">Your indicator</button>
+      </div>
+      <div role="tabpanel" id="p-cli" aria-labelledby="t-cli">
+        <div class="clip" data-clip="the terminal stream clip">
+          <picture class="clip__poster">
+            <source type="image/avif" media="(max-width: 700px)" srcset="assets/video/cli-sm-poster.avif">
+            <source type="image/avif" srcset="assets/video/cli-poster.avif">
+            <img src="assets/video/cli-poster.jpg" width="1600" height="1054" loading="lazy" decoding="async"
+                 alt="Terminal: sudo macmonitor stream exec close new_flow flow_closed --grep '(?i)font|example' --for 15s is typed and run. As the fake font installer runs, a line streams in for each event with its time, type, process, user and path: mDNSResponder and curl connecting to example.com, curl saving fontpack.html, cp and codesign writing /private/tmp/.fontd, the hidden .fontd running, osascript, and plutil writing a property list. It ends: wrote 22 events, lost 0.">
+          </picture>
+          <video class="clip__video" width="1600" height="1054" muted loop playsinline preload="none" aria-hidden="true">
+            <source media="(max-width: 700px)" src="assets/video/cli-sm-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.B0"'>
+            <source media="(max-width: 700px)" src="assets/video/cli-sm.mp4" type='video/mp4; codecs="avc1.64001F"'>
+            <source src="assets/video/cli-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"'>
+            <source src="assets/video/cli.mp4" type='video/mp4; codecs="avc1.640028"'>
+          </video>
+          <div class="clip__controls">
+            <button type="button" class="clip__button clip__expand" hidden>
+              <svg class="clip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+            <button type="button" class="clip__button clip__toggle" hidden>
+              <svg class="clip__icon clip__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
+              <svg class="clip__icon clip__icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13 8z"/></svg>
+              <span data-clip-label>Pause</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-cli-json" aria-labelledby="t-cli-json" hidden>
+        <div class="clip" data-clip="the JSON indicator hits clip">
+          <picture class="clip__poster">
+            <source type="image/avif" media="(max-width: 700px)" srcset="assets/video/cli-json-sm-poster.avif">
+            <source type="image/avif" srcset="assets/video/cli-json-poster.avif">
+            <img src="assets/video/cli-json-poster.jpg" width="1600" height="1054" loading="lazy" decoding="async"
+                 alt="Terminal: sudo macmonitor stream exec close --json --predicate 'indicators.@count &gt; 0' is piped to jq, which keeps each record's time, target path and the names of the indicators it matched. As the installer runs, one JSON line prints per hit: Mach-O written and Hidden Mach-O written for /private/tmp/.fontd, Ran a script for zsh, Download tool for curl, New executable, Adhoc signed and Hidden Mach-O executed for the .fontd exec, Password checked with dscl, and Property list modified for the updater plist.">
+          </picture>
+          <video class="clip__video" width="1600" height="1054" muted loop playsinline preload="none" aria-hidden="true">
+            <source media="(max-width: 700px)" src="assets/video/cli-json-sm-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.B0"'>
+            <source media="(max-width: 700px)" src="assets/video/cli-json-sm.mp4" type='video/mp4; codecs="avc1.64001F"'>
+            <source src="assets/video/cli-json-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"'>
+            <source src="assets/video/cli-json.mp4" type='video/mp4; codecs="avc1.640028"'>
+          </video>
+          <div class="clip__controls">
+            <button type="button" class="clip__button clip__expand" hidden>
+              <svg class="clip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+            <button type="button" class="clip__button clip__toggle" hidden>
+              <svg class="clip__icon clip__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
+              <svg class="clip__icon clip__icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13 8z"/></svg>
+              <span data-clip-label>Pause</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-cli-indicator" aria-labelledby="t-cli-indicator" hidden>
+        <div class="clip" data-clip="the custom indicator clip">
+          <picture class="clip__poster">
+            <source type="image/avif" media="(max-width: 700px)" srcset="assets/video/cli-indicator-sm-poster.avif">
+            <source type="image/avif" srcset="assets/video/cli-indicator-poster.avif">
+            <img src="assets/video/cli-indicator-poster.jpg" width="1600" height="1392" loading="lazy" decoding="async"
+                 alt="Terminal: cat hidden-run.json shows a sequence indicator, Hidden Mach-O written, then run, high severity, T1564.001. Its write step matches a close of an MH_EXECUTE file whose name begins with a period, and its run step matches an exec of the same target path within 10 seconds. sudo macmonitor indicators import hidden-run.json --yes adds it, and a stream filtered with --indicator to its name prints one line as the installer runs: the exec of /private/tmp/.fontd.">
+          </picture>
+          <video class="clip__video" width="1600" height="1392" muted loop playsinline preload="none" aria-hidden="true">
+            <source media="(max-width: 700px)" src="assets/video/cli-indicator-sm-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.B0"'>
+            <source media="(max-width: 700px)" src="assets/video/cli-indicator-sm.mp4" type='video/mp4; codecs="avc1.64001F"'>
+            <source src="assets/video/cli-indicator-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"'>
+            <source src="assets/video/cli-indicator.mp4" type='video/mp4; codecs="avc1.64002A"'>
+          </video>
+          <div class="clip__controls">
+            <button type="button" class="clip__button clip__expand" hidden>
+              <svg class="clip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+            <button type="button" class="clip__button clip__toggle" hidden>
+              <svg class="clip__icon clip__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
+              <svg class="clip__icon clip__icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13 8z"/></svg>
+              <span data-clip-label>Pause</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Standout features -->
+<section id="features" class="section" aria-labelledby="features-title">
+  <div class="wrap section__head">
+    <h2 id="features-title">What stands out</h2>
+    <p>High fidelity Endpoint Security events, enriched and correlated, with the tools to cut through the noise.</p>
+  </div>
+
+  <article class="wrap wrap--wide feature" aria-labelledby="f-enriched">
+    <div class="feature__text">
+      <h3 id="f-enriched">Events, enriched</h3>
+      <p>Events carry code signing, quarantine, script and property list content where each applies, and the process that really launched them.</p>
+      <ul class="ticks">
+        <li>A process's age, the bundle and property list behind a background item, an mmap's protections, what a setmode added, and the driver behind an IOKit open.</li>
+        <li>An exec carries <code>where_froms</code>: the URL the program was downloaded from, and the page it was found on.</li>
+        <li>An exec carries its environment too. Event Facts lists the variables that differ from the ones the program that ran it started with, such as its shell, and Show all lists every one.</li>
+        <li>Closes, renames and mmaps carry a <code>file_type</code>, a uniform type identifier read from the file's magic bytes, never its name.</li>
+      </ul>
+    </div>
+    <div class="feature__media" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Exec facts views">
+        <button type="button" role="tab" id="t-exec" aria-controls="p-exec" aria-selected="true">Exec</button>
+        <button type="button" role="tab" id="t-env" aria-controls="p-env" aria-selected="false" tabindex="-1">Environment</button>
+      </div>
+      <div role="tabpanel" id="p-exec" aria-labelledby="t-exec">
+        <button type="button" class="shot" data-zoom="assets/img/app/facts-metadata.avif" aria-label="View Event Facts metadata full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/facts-metadata-1200.avif 1200w, assets/img/app/facts-metadata.avif 2644w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/facts-metadata.png" width="2644" height="1634" loading="lazy" decoding="async"
+                 alt="Event Facts Metadata tab for the exec of .fontd: message details, parent process zsh, start time and process age, PID, path, command line, an executable age of 0.03 seconds marked in orange, working directory, TTY and audit token.">
+          </picture>
+        </button>
+      </div>
+      <div role="tabpanel" id="p-env" aria-labelledby="t-env" hidden>
+        <button type="button" class="shot" data-zoom="assets/img/app/facts-environment.avif" aria-label="View the Environment section full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/facts-environment-1200.avif 1200w, assets/img/app/facts-environment.avif 2644w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/facts-environment.png" width="2644" height="1628" loading="lazy" decoding="async"
+                 alt="Event Facts Metadata for an exec of curl run from zsh: code signing details, platform signed with its flags and certificate chain, then the Environment section. It reads 16 variables, 3 differ from zsh (2147), and lists FONTPACK_CHANNEL=beta, FONTPACK_UPDATER=/private/tmp/.fontd and HTTPS_PROXY=http://127.0.0.1:8080, with Show all 16 and a Filter field.">
+          </picture>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <article class="wrap wrap--wide feature feature--flip" aria-labelledby="f-flows">
+    <div class="feature__text">
+      <h3 id="f-flows">Network flows</h3>
+      <p><code>new_flow</code> and <code>flow_closed</code> records of the connections each process opens and closes, read from the kernel's network statistics, with hosts, URLs and byte counts.</p>
+      <ul class="ticks">
+        <li>Each flow is linked to its process, so curl's download and its file write sit side by side.</li>
+        <li>Settings, General, Enrichment turns flows, URL paths and XProtect scanning on or off.</li>
+      </ul>
+    </div>
+    <figure class="feature__media">
+      <button type="button" class="shot" data-zoom="assets/img/app/facts-flow.avif" aria-label="View the flow's Event Facts full size">
+        <picture>
+          <source type="image/avif" srcset="assets/img/app/facts-flow-1200.avif 1200w, assets/img/app/facts-flow.avif 2644w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+          <img src="assets/img/app/facts-flow.png" width="2644" height="1224" loading="lazy" decoding="async"
+               alt="Event Facts for a NETWORK_FLOW_CLOSED from curl: outbound TCP over IPv4 to example.com at 172.66.147.243 port 443, 4,899 bytes in, 585 bytes out, open for 0.03 seconds.">
+        </picture>
+      </button>
+    </figure>
+  </article>
+
+  <article class="wrap wrap--wide feature" aria-labelledby="f-xprotect">
+    <div class="feature__text">
+      <h3 id="f-xprotect">XProtect scans</h3>
+      <p>Each Mach-O file or script a process writes, and each script an exec runs, is scanned with the YARA rules in this Mac's XProtect. The close, rename or exec carries the result as <code>yara_scan</code>.</p>
+      <ul class="ticks">
+        <li>Event Facts lists the rules that matched, and the arrow by each one opens it in Settings.</li>
+        <li>A written file that matches a rule XProtect acts on sets off the default indicator “Written file matches an XProtect rule”, at high severity. One that only report-only rules match sets off “Written file matches an XProtect hunting rule”, at medium.</li>
+        <li>Settings, XProtect Rules lists every rule and shows its source.</li>
+      </ul>
+    </div>
+    <div class="feature__media" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="XProtect views">
+        <button type="button" role="tab" id="t-xp-match" aria-controls="p-xp-match" aria-selected="true">Matched</button>
+        <button type="button" role="tab" id="t-xp-rules" aria-controls="p-xp-rules" aria-selected="false" tabindex="-1">Rules</button>
+      </div>
+      <div role="tabpanel" id="p-xp-match" aria-labelledby="t-xp-match">
+        <button type="button" class="shot" data-zoom="assets/img/app/facts-xprotect.avif" aria-label="View the XProtect match full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/facts-xprotect-1200.avif 1200w, assets/img/app/facts-xprotect.avif 2644w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/facts-xprotect.png" width="2644" height="1628" loading="lazy" decoding="async"
+                 alt="Event Facts for unzip's close of ~/Downloads/FontPack/install.sh, with its lineage from Terminal through login and zsh. The file is text and was modified, and the XProtect scan section reads 1 rule matched: OSX.eicar.com.i, rule EICAR, from XProtect 5377.">
+          </picture>
+        </button>
+      </div>
+      <div role="tabpanel" id="p-xp-rules" aria-labelledby="t-xp-rules" hidden>
+        <button type="button" class="shot" data-zoom="assets/img/app/settings-xprotect.avif" aria-label="View XProtect Rules full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/settings-xprotect-1200.avif 1200w, assets/img/app/settings-xprotect.avif 2224w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/settings-xprotect.png" width="2224" height="1634" loading="lazy" decoding="async"
+                 alt="Settings, XProtect Rules: XProtect 5377 with 582 rules compiled and loaded. MACOS_AMOS_BO_EN is selected and its YARA source is shown beside the list.">
+          </picture>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <article class="wrap wrap--wide feature feature--flip" aria-labelledby="f-facts">
+    <div class="feature__text">
+      <h3 id="f-facts">Event Facts</h3>
+      <p>Double click any event for its metadata, script, property list, correlated events, process group and JSON. The sidebar shows the process's lineage: click any process to open its facts.</p>
+      <ul class="ticks">
+        <li>A background item added gets a PLIST tab when Mac Monitor could read its file, and so does one removed while its file is still there: the launchd plist of an agent or daemon, or the Info.plist of an app or login item, read when the event was recorded. Binary plists are shown as XML.</li>
+        <li>With no script file, the Script tab shows code passed on the command line, such as <code>osascript -e</code> or <code>bash -c</code>.</li>
+        <li>Correlation links every event a process caused to it, with a summary.</li>
+        <li>The process group shows each exec with indicator cards for what they matched.</li>
+      </ul>
+    </div>
+    <div class="feature__media" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Event Facts tabs">
+        <button type="button" role="tab" id="t-script" aria-controls="p-script" aria-selected="true">Script</button>
+        <button type="button" role="tab" id="t-plist" aria-controls="p-plist" aria-selected="false" tabindex="-1">PLIST</button>
+        <button type="button" role="tab" id="t-corr" aria-controls="p-corr" aria-selected="false" tabindex="-1">Correlation</button>
+        <button type="button" role="tab" id="t-groups" aria-controls="p-groups" aria-selected="false" tabindex="-1">Groups</button>
+      </div>
+      <div role="tabpanel" id="p-script" aria-labelledby="t-script">
+        <button type="button" class="shot" data-zoom="assets/img/app/facts-script.avif" aria-label="View the Script tab full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/facts-script-1200.avif 1200w, assets/img/app/facts-script.avif 2644w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/facts-script.png" width="2644" height="1634" loading="lazy" decoding="async"
+                 alt="Event Facts Script tab for zsh running FontPack Installer.command: the script's lines with syntax colors, including curl, codesign, osascript, dscl and plutil commands.">
+          </picture>
+        </button>
+      </div>
+      <div role="tabpanel" id="p-plist" aria-labelledby="t-plist" hidden>
+        <button type="button" class="shot" data-zoom="assets/img/app/facts-plist.avif" aria-label="View the PLIST tab full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/facts-plist-1200.avif 1200w, assets/img/app/facts-plist.avif 2644w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/facts-plist.png" width="2644" height="1628" loading="lazy" decoding="async"
+                 alt="Event Facts PLIST tab for a background item added by backgroundtaskmanagementd: ~/Library/LaunchAgents/com.fontpack.updater.plist as XML with syntax colors. Its Label is com.fontpack.updater, ProgramArguments runs /private/tmp/.fontd, RunAtLoad is true and StartInterval is 3600. The indicator button shows one match, the orange gears of the Background item added indicator.">
+          </picture>
+        </button>
+      </div>
+      <div role="tabpanel" id="p-corr" aria-labelledby="t-corr" hidden>
+        <button type="button" class="shot" data-zoom="assets/img/app/facts-correlation.avif" aria-label="View the Correlation tab full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/facts-correlation-1200.avif 1200w, assets/img/app/facts-correlation.avif 2644w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/facts-correlation.png" width="2644" height="1628" loading="lazy" decoding="async"
+                 alt="Event Facts Correlation tab for curl: 15 events in 0.067 seconds, from mmaps of the curl executable and its xpc_connects to the create and close of /private/tmp/fontpack.html, its exit, and a new_flow and flow_closed to example.com port 443 with 4.9 KB in.">
+          </picture>
+        </button>
+      </div>
+      <div role="tabpanel" id="p-groups" aria-labelledby="t-groups" hidden>
+        <button type="button" class="shot" data-zoom="assets/img/app/facts-groups.avif" aria-label="View the Groups tab full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/facts-groups-1200.avif 1200w, assets/img/app/facts-groups.avif 2644w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/facts-groups.png" width="2644" height="1634" loading="lazy" decoding="async"
+                 alt="Event Facts Groups tab for process group 1409. Indicator cards read New executable, Adhoc signed, Ran a script, Download tool twice, Hidden Mach-O executed, and Password checked with dscl, above a table of each process and its command line.">
+          </picture>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <article class="wrap wrap--wide feature" aria-labelledby="f-indicators">
+    <div class="feature__text">
+      <h3 id="f-indicators">Indicators</h3>
+      <p>Predicates that point out events worth a look. 48 ship by default, each with a severity and an ATT&amp;CK tactic. Change Mac Monitor's own or write your own.</p>
+      <ul class="ticks">
+        <li>They run in the Security Extension, so every record and every <code>macmonitor</code> stream lists what it matched.</li>
+        <li>Import and export them, or restore the defaults.</li>
+      </ul>
+    </div>
+    <div class="feature__media" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Indicator views">
+        <button type="button" role="tab" id="t-match" aria-controls="p-match" aria-selected="true">Matched</button>
+        <button type="button" role="tab" id="t-ind" aria-controls="p-ind" aria-selected="false" tabindex="-1">Settings</button>
+        <button type="button" role="tab" id="t-edit" aria-controls="p-edit" aria-selected="false" tabindex="-1">Editor</button>
+      </div>
+      <div role="tabpanel" id="p-match" aria-labelledby="t-match">
+        <button type="button" class="shot" data-zoom="assets/img/app/facts-indicators.avif" aria-label="View the matched indicators full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/facts-indicators-1200.avif 1200w, assets/img/app/facts-indicators.avif 2906w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/facts-indicators.png" width="2906" height="1634" loading="lazy" decoding="async"
+                 alt="Event Facts for the exec of /private/tmp/.fontd, with its lineage from Terminal through login and zsh. A popover lists the indicators it matched: Hidden Mach-O executed and New executable, both medium severity.">
+          </picture>
+        </button>
+      </div>
+      <div role="tabpanel" id="p-ind" aria-labelledby="t-ind" hidden>
+        <button type="button" class="shot" data-zoom="assets/img/app/settings-indicators.avif" aria-label="View Indicators settings full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/settings-indicators-1200.avif 1200w, assets/img/app/settings-indicators.avif 2224w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/settings-indicators.png" width="2224" height="1634" loading="lazy" decoding="async"
+                 alt="Settings, Indicators: 48 of 48 on, grouped by ATT&amp;CK tactic, with each indicator's severity, technique and a switch.">
+          </picture>
+        </button>
+      </div>
+      <div role="tabpanel" id="p-edit" aria-labelledby="t-edit" hidden>
+        <button type="button" class="shot" data-zoom="assets/img/app/indicator-editor.avif" aria-label="View the indicator editor full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/indicator-editor-1200.avif 1200w, assets/img/app/indicator-editor.avif 2224w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/indicator-editor.png" width="2224" height="1634" loading="lazy" decoding="async"
+                 alt="The editor for the New executable indicator: description, symbol, color, medium severity, how the event tables mark it, its tactic and technique, and its predicate.">
+          </picture>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <article class="wrap wrap--wide feature feature--flip" aria-labelledby="f-noise">
+    <div class="feature__text">
+      <h3 id="f-noise">Subscriptions and path muting</h3>
+      <p>Change what you subscribe to on the fly, and mute paths at the API level with <code>es_mute_path</code> and every <code>ES_MUTE_PATH_TYPE</code>.</p>
+      <ul class="ticks">
+        <li>Beyond process, file and memory events: logins and SSH, authorization, privacy permission changes, Gatekeeper overrides, background items, configuration profiles, directory services, Unix sockets, IOKit and XProtect detections. Settings lists the ones your version of macOS supports.</li>
+        <li>One saved mute set survives restarts, applies right away, and is shared with <code>sudo macmonitor</code>.</li>
+        <li>Right click an event to add a mute. Import, export or reset the set in Settings.</li>
+      </ul>
+    </div>
+    <div class="feature__media" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Subscription and muting views">
+        <button type="button" role="tab" id="t-subs" aria-controls="p-subs" aria-selected="true">Subscriptions</button>
+        <button type="button" role="tab" id="t-mute" aria-controls="p-mute" aria-selected="false" tabindex="-1">Path muting</button>
+      </div>
+      <div role="tabpanel" id="p-subs" aria-labelledby="t-subs">
+        <button type="button" class="shot" data-zoom="assets/img/app/settings-subscriptions.avif" aria-label="View Subscriptions full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/settings-subscriptions-1200.avif 1200w, assets/img/app/settings-subscriptions.avif 2224w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/settings-subscriptions.png" width="2224" height="1634" loading="lazy" decoding="async"
+                 alt="Settings, Subscriptions: the Endpoint Security events Mac Monitor records, by category, with a switch for each event type.">
+          </picture>
+        </button>
+      </div>
+      <div role="tabpanel" id="p-mute" aria-labelledby="t-mute" hidden>
+        <button type="button" class="shot" data-zoom="assets/img/app/settings-path-muting.avif" aria-label="View Path Muting full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/settings-path-muting-1200.avif 1200w, assets/img/app/settings-path-muting.avif 2224w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/settings-path-muting.png" width="2224" height="1634" loading="lazy" decoding="async"
+                 alt="Settings, Path Muting: mutes grouped by mute type, each path with the events it mutes.">
+          </picture>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <article class="wrap wrap--wide feature" aria-labelledby="f-filter">
+    <div class="feature__text">
+      <h3 id="f-filter">Filtering and the predicate editor</h3>
+      <p>Hide events by type, process or path without losing them, or drop events while recording. Or filter with a predicate: View, Predicate Editor.</p>
+      <ul class="ticks">
+        <li>Right click any event to filter on its path, event type or user, or to show its process tree.</li>
+        <li>The editor checks the predicate as you type and suggests keys, related events and saved predicates.</li>
+      </ul>
+      <figure class="feature__inset">
+        <picture>
+          <source type="image/avif" srcset="assets/img/app/context-menu.avif">
+          <img src="assets/img/app/context-menu.png" width="1100" height="660" loading="lazy" decoding="async"
+               alt="The right-click menu on plutil in the Process table: Event metadata, filters for its target path, event type and user, Only and Full tree selections, and Mute and Unsubscribe.">
+        </picture>
+      </figure>
+    </div>
+    <div class="feature__media" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Filtering views">
+        <button type="button" role="tab" id="t-pred" aria-controls="p-pred" aria-selected="true">Predicate editor</button>
+        <button type="button" role="tab" id="t-filt" aria-controls="p-filt" aria-selected="false" tabindex="-1">Filters</button>
+      </div>
+      <div role="tabpanel" id="p-pred" aria-labelledby="t-pred">
+        <div class="clip" data-clip="the predicate editor clip">
+          <picture class="clip__poster">
+            <source type="image/avif" media="(max-width: 700px)" srcset="assets/video/predicate-sm-poster.avif">
+            <source type="image/avif" srcset="assets/video/predicate-poster.avif">
+            <img src="assets/video/predicate-poster.jpg" width="1600" height="966" loading="lazy" decoding="async"
+                 alt="The predicate editor beside the event table. A predicate is typed with suggestions and live checking: process path ends with /curl, or executable name begins with a period. Applying it leaves 28 of 764 events: curl's connections and file events, and the exec of the hidden .fontd.">
+          </picture>
+          <video class="clip__video" width="1600" height="966" muted loop playsinline preload="none" aria-hidden="true">
+            <source media="(max-width: 700px)" src="assets/video/predicate-sm-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.B0"'>
+            <source media="(max-width: 700px)" src="assets/video/predicate-sm.mp4" type='video/mp4; codecs="avc1.64001F"'>
+            <source src="assets/video/predicate-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"'>
+            <source src="assets/video/predicate.mp4" type='video/mp4; codecs="avc1.640028"'>
+          </video>
+          <div class="clip__controls">
+            <button type="button" class="clip__button clip__expand" hidden>
+              <svg class="clip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+            <button type="button" class="clip__button clip__toggle" hidden>
+              <svg class="clip__icon clip__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
+              <svg class="clip__icon clip__icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13 8z"/></svg>
+              <span data-clip-label>Pause</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-filt" aria-labelledby="t-filt" hidden>
+        <button type="button" class="shot" data-zoom="assets/img/app/filters.avif" aria-label="View Filters full size">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/filters-1200.avif 1200w, assets/img/app/filters.avif 2256w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+            <img src="assets/img/app/filters.png" width="2256" height="1666" loading="lazy" decoding="async"
+                 alt="The Filters sheet: artifact filtering by path, user or event type, indicators, an applied predicate, and recording filters, which drop events before they're recorded.">
+          </picture>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <ul class="wrap wrap--wide facts-row" aria-label="More features">
+    <li><h3>Export and open traces</h3><p>Export JSON or JSONL, and open Mac Monitor or <code>eslogger</code> traces with File, Open Trace.</p></li>
+    <li><h3>Built for long traces</h3><p>Events go to an on-disk store, and the event tables fetch off the main thread.</p></li>
+    <li><h3>Where each record came from</h3><p>Every record carries the macOS version, SIP status, boot session and Sensor ID. Settings, System Details shows the version, SIP status and Sensor ID.</p></li>
+    <li><h3>Idle when you are</h3><p>The Security Extension processes no events unless a trace is running.</p></li>
+    <li><h3>Notarized</h3><p>Mac Monitor ships as a notarized installer package, so you know what's being installed.</p></li>
+  </ul>
+</section>
+
+<!-- Telemetry schema -->
+<section id="schema" class="section" aria-labelledby="schema-title">
+  <div class="wrap wrap--wide feature feature--flip">
+    <div class="feature__text">
+      <h2 id="schema-title">A published telemetry schema</h2>
+      <p>Every record Mac Monitor exports and <code>macmonitor</code> writes follows a JSON Schema: <code>eslogger</code>'s JSON plus Mac Monitor's enrichments, each key marked <code>x-mac-monitor-origin</code>.</p>
+      <ul class="ticks">
+        <li>Each release attaches it as <a href="https://github.com/Brandon7CC/mac-monitor/releases/latest/download/Mac-Monitor.telemetry.schema.json"><code>Mac-Monitor.telemetry.schema.json</code></a>.</li>
+        <li>Check a trace with Help, Telemetry Schema, or <code>macmonitor validate &lt;trace&gt;</code>.</li>
+      </ul>
+    </div>
+    <figure class="feature__media">
+      <button type="button" class="shot" data-zoom="assets/img/app/settings-telemetry-schema.avif" aria-label="View Telemetry Schema settings full size">
+        <picture>
+          <source type="image/avif" srcset="assets/img/app/settings-telemetry-schema-1200.avif 1200w, assets/img/app/settings-telemetry-schema.avif 2224w"
+                  sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
+          <img src="assets/img/app/settings-telemetry-schema.png" width="2224" height="1634" loading="lazy" decoding="async"
+               alt="Settings, Telemetry Schema: the schema's version and identifier, with buttons to show, copy and save the schema and to validate a trace.">
+        </picture>
+      </button>
+    </figure>
+  </div>
+</section>
+
+<!-- Research and talks that used Mac Monitor -->
+<section id="research" class="section" aria-labelledby="research-title">
+  <div class="wrap section__head">
+    <h2 id="research-title">Used in research</h2>
+    <p>Articles and talks where Mac Monitor helped find, explain or detect activity on macOS.</p>
+  </div>
+  <div class="wrap wrap--wide reading">
+    <div class="reading__group">
+      <h3 id="r-talks">Talks</h3>
+      <ul aria-labelledby="r-talks">
+        <li><a href="https://www.youtube.com/watch?v=h_i_H6RzzHA">Introducing the Next Generation of Mac Monitor</a><span class="reading__meta">Brandon Dalton, Objective by the Sea v8</span></li>
+        <li><a href="https://www.youtube.com/watch?v=nXbmng0U_Iw">Mac, Where&#x27;s My Bootstrap?</a><span class="reading__meta">Brandon Dalton and Csaba Fitzl, Objective by the Sea v7</span></li>
+        <li><a href="https://oliviagallucci.com/wp-content/uploads/2025/11/obts-published.pdf">macOS Internals for Threat Detection Engineers: Logs, ESF, and Automation Utility Risks</a><span class="reading__meta">Olivia Gallucci, Objective by the Sea v8</span></li>
+        <li><a href="https://www.youtube.com/watch?v=SHo0vLyC8Yg">Red Canary Mac Monitor: a new, free tool for gathering macOS telemetry</a><span class="reading__meta">Red Canary webinar, May 2023</span></li>
+        <li><a href="https://www.youtube.com/watch?v=nIgAtkYdW78">Exploring the dark arts on macOS</a><span class="reading__meta">Red Canary webinar, September 2023</span></li>
+      </ul>
+    </div>
+    <div class="reading__group">
+      <h3 id="r-malware-analysis">Malware analysis</h3>
+      <ul aria-labelledby="r-malware-analysis">
+        <li><a href="https://www.jamf.com/blog/contagious-interview-trojanized-macos-installers/">Contagious Interview: trojanized macOS installers</a><span class="reading__meta">Allen Golbig, Jamf Threat Labs, September 2026</span></li>
+        <li><a href="https://www.jamf.com/blog/pyinstaller-malware-jamf-threat-labs/">A python in disguise: unpacking PyInstaller malware on macOS</a><span class="reading__meta">Allen Golbig and Thijs Xhaflaire, Jamf Threat Labs, May 2025</span></li>
+        <li><a href="https://www.zscaler.com/blogs/cybersecurity-best-practices/gatekeeper-bypass-vulnerabilities">Finding and reporting a Gatekeeper bypass exploit with help from Mac Monitor</a><span class="reading__meta">Red Canary, May 2023</span></li>
+        <li><a href="https://www.jamf.com/blog/unraveling-the-unique-challenges-of-mac-threats/">How Red Canary stays on top of macOS threats with Jamf</a><span class="reading__meta">Jamf, August 2023</span></li>
+      </ul>
+    </div>
+    <div class="reading__group">
+      <h3 id="r-endpoint-security-internals">Endpoint Security internals</h3>
+      <ul aria-labelledby="r-endpoint-security-internals">
+        <li><a href="https://swiftly-detecting.notion.site/ES-Gatekeeper-User-Override-31aea4ce3f804052bd4a81efaea76f6c">ES Gatekeeper User Override</a><span class="reading__meta">Brandon Dalton, August 2024</span></li>
+        <li><a href="https://swiftly-detecting.notion.site/Signed-but-Not-Trusted-The-Fallacy-of-Adhoc-Signatures-99e78072da284e018f650eed5f1ef348">Signed, but Not Trusted: The Fallacy of Adhoc Signatures</a><span class="reading__meta">Brandon Dalton, November 2023</span></li>
+        <li><a href="https://www.outflank.nl/blog/2024/06/03/edr-internals-macos-linux/">EDR Internals for macOS and Linux</a><span class="reading__meta">Kyle Avery, Outflank, June 2024</span></li>
+        <li><a href="https://maisie.ng/blog/introduction-to-the-apple-endpoint-security-framework/">Introduction to the Apple Endpoint Security Framework</a><span class="reading__meta">Maisie Ng, January 2024</span></li>
+        <li><a href="https://sebastiangogola.me/mac-monitor-understanding-endpoint-security-framework-events-on-macos/">mac-monitor: Understanding Endpoint Security Framework Events on macOS</a><span class="reading__meta">Sebastian Gogola, January 2026</span></li>
+        <li><a href="https://trusted.jamf.com/docs/tailored-event-monitoring-on-macos">Tailored Event Monitoring on macOS</a><span class="reading__meta">Jamf documentation</span></li>
+      </ul>
+    </div>
+    <div class="reading__group">
+      <h3 id="r-launch-coverage">Launch coverage</h3>
+      <ul aria-labelledby="r-launch-coverage">
+        <li><a href="https://www.zscaler.com/blogs/product-insights/mac-monitor">Introducing: Red Canary Mac Monitor</a><span class="reading__meta">Red Canary, April 2023</span></li>
+        <li><a href="https://9to5mac.com/2023/06/17/red-canary-mac-monitor/">Red Canary Mac Monitor is a newly available tool for collection and dynamic system analysis on macOS endpoints</a><span class="reading__meta">9to5Mac, June 2023</span></li>
+        <li><a href="https://news.ycombinator.com/item?id=35787114">Red Canary Mac Monitor</a><span class="reading__meta">Hacker News discussion, 176 points, May 2023</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Download -->
+<section id="download" class="section download" aria-labelledby="download-title">
+  <div class="wrap download__inner">
+    <img src="assets/img/icon512.png" alt="" width="112" height="112" loading="lazy">
+    <h2 id="download-title">Get Mac Monitor 3.3</h2>
+    <p>Free and open source under the BSD 3-Clause License.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/Brandon7CC/mac-monitor/releases/latest/download/Mac-Monitor.pkg">Download the installer</a>
+      <a class="button button--quiet" href="https://github.com/Brandon7CC/mac-monitor/releases/latest">Release notes</a>
+    </div>
+    <div class="actions">
+      <a class="button button--quiet" href="https://github.com/Brandon7CC/mac-monitor"><svg class="logo-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Source on GitHub</a>
+      <a class="button button--quiet" href="https://formulae.brew.sh/cask/mac-monitor"><svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.938 0a.214.214 0 0 0-.206.156c-.316 1.104.179 2.15.838 2.935.153.181.313.347.476.501a2.039 2.039 0 0 0-.665.02c-1.184.233-2.193.985-2.74 2.532a3.893 3.893 0 0 0-.2 1.466 1.565 1.565 0 0 0-1.156 1.504 1.59 1.59 0 0 0 1.227 1.541l.026 12.046c0 .195.1.377.264.482a.214.214 0 0 0 .008.005c.537.31 2.047.812 5.21.812 3.238 0 4.7-.678 5.181-1.04a.214.214 0 0 0 .008-.007.571.571 0 0 0 .206-.439c.002-.344.002-1.136.002-1.604a.143.143 0 0 1 .147-.144c.397.006.869.006 1.318.005a1.826 1.826 0 0 0 1.832-1.825v-5.804a1.826 1.826 0 0 0-1.825-1.826H16.56a.14.14 0 0 1-.143-.144V10.6h.007v-.001a1.573 1.573 0 0 0 1.356-1.556c0-.816-.627-1.489-1.424-1.563-.025-1.438-.437-2.126-.736-2.58a.214.214 0 0 0-.005-.007c-.364-.51-1.193-1.282-2.275-1.316-.503-.016-.842.124-1.125.254-.217.1-.42.177-.67.22.002-1.286.945-1.981.945-1.981a.214.214 0 0 0 .05-.298s-.087-.122-.21-.26c-.121-.136-.269-.294-.47-.378a.214.214 0 0 0-.079-.017.214.214 0 0 0-.145.055 4.308 4.308 0 0 0-.875 1.101 3.420 3.420 0 0 0-.133.273 3.497 3.497 0 0 0-.381-.846C9.794.978 9.063.436 8.017.016A.214.214 0 0 0 7.939 0zm.156.524c.85.378 1.43.83 1.79 1.403.274.438.426.962.484 1.584a3.07 3.070 0 0 0-.012.462 6.897 6.897 0 0 1-.168-.052 5.487 5.487 0 0 1-1.29-1.106c-.551-.657-.935-1.46-.804-2.291zM11.8 1.618c.07.054.141.101.212.18.034.039.032.04.058.073-.332.308-1.07 1.144-.952 2.453a.214.214 0 0 0 .222.195c.469-.017.782-.172 1.056-.299.273-.126.508-.228.931-.214.875.027 1.639.715 1.939 1.134.295.449.65 1 .663 2.36a1.66 1.66 0 0 0-.41.142 1.938 1.938 0 0 0-1.77-1.16 1.94 1.94 0 0 0-1.87 1.448 1.783 1.783 0 0 0-1.356-.64c-.484 0-.91.205-1.233.517a1.873 1.873 0 0 0-1.85-1.625c-.649 0-1.218.335-1.552.84a3.1 3.1 0 0 1 .157-.735c.51-1.437 1.355-2.045 2.42-2.254.367-.073.664-.011.99.095.325.106.671.262 1.094.342a.214.214 0 0 0 .252-.245c-.112-.67.073-1.266.336-1.744a3.71 3.71 0 0 1 .663-.863zM7.44 6.611a1.442 1.442 0 0 1 1.363 1.925.214.214 0 0 0 .168.283h.005a.214.214 0 0 0 .238-.146 1.373 1.373 0 0 1 2.613-.01.214.214 0 0 0 .417-.09 1.509 1.509 0 0 1 1.504-1.664c.678 0 1.249.445 1.442 1.056a.214.214 0 0 0 .259.143l.15-.04a.214.214 0 0 0 .051-.02 1.139 1.139 0 0 1 1.702.995 1.14 1.14 0 0 1-.985 1.131.214.214 0 0 0-.001 0 2.215 2.215 0 0 0-.485.126 10.65 10.65 0 0 1-1.176.365.214.214 0 0 0-.162.186 1.276 1.276 0 0 1-.146.478 2.070 2.070 0 0 0-.239 1.111l.001.151a.438.438 0 0 1-.16.36.665.665 0 0 1-.43.14.586.586 0 0 1-.588-.59.803.803 0 0 0-.38-.681.214.214 0 0 0-.002-.002c-.24-.145-.43-.37-.532-.636a.214.214 0 0 0-.207-.138 19.469 19.469 0 0 1-5.37-.6l-.003-.002a9.007 9.007 0 0 0-.838-.194h.003a1.16 1.16 0 0 1-.937-1.134c0-.619.488-1.118 1.101-1.140a.214.214 0 0 0 .204-.176 1.443 1.443 0 0 1 1.42-1.187zm8.549 4.106v.455c0 .314.259.573.572.573h1.329a1.397 1.397 0 0 1 1.397 1.397v5.804a1.396 1.396 0 0 1-1.402 1.396.214.214 0 0 0-.002 0c-.448.002-.918 0-1.31-.005a.573.573 0 0 0-.584.573c0 .468 0 1.262-.002 1.603a.214.214 0 0 0 0 .001c0 .042-.019.08-.05.107-.346.26-1.75.95-4.915.95-3.107 0-4.587-.52-4.99-.752a.143.143 0 0 1-.065-.118l-.025-11.955c.145.033.288.07.431.11a.214.214 0 0 0 .003 0c.115.031.246.064.383.097v10.37c0 .129.069.247.18.31.453.217 1.767.732 4.071.732 2.32 0 3.595-.626 4.022-.884a.357.357 0 0 0 .164-.3l.001-10.21c.267-.075.531-.158.792-.254zm-7.99.894a.493.493 0 0 1 .494.493v8.578a.493.493 0 0 1-.493.493.493.493 0 0 1-.494-.493v-8.578A.493.493 0 0 1 8 11.611zm8.652 1.14a.663.663 0 0 0-.662.662v5.208a.663.663 0 0 0 .662.662h1.14a.663.663 0 0 0 .662-.662v-5.209a.663.663 0 0 0-.662-.662zm0 .428h1.14a.233.233 0 0 1 .233.233v5.21a.233.233 0 0 1-.233.232h-1.14a.233.233 0 0 1-.233-.233v-5.209a.233.233 0 0 1 .233-.233z"/></svg>Homebrew cask</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap wrap--wide site-footer__inner">
+    <p>Made by <a href="https://github.com/Brandon7CC">Brandon Dalton</a> at Swiftly Detecting.</p>
+    <ul>
+      <li><a href="https://github.com/Brandon7CC/mac-monitor">GitHub</a></li>
+      <li><a href="https://formulae.brew.sh/cask/mac-monitor">Homebrew</a></li>
+      <li><a href="https://github.com/Brandon7CC/mac-monitor/wiki">Docs</a></li>
+      <li><a href="https://github.com/Brandon7CC/mac-monitor/releases">Releases</a></li>
+      <li><a href="https://www.youtube.com/watch?v=h_i_H6RzzHA">OBTS v8.0 talk</a></li>
+      <li><a href="https://github.com/Brandon7CC/mac-monitor/blob/main/LICENSE">License</a></li>
+    </ul>
+  </div>
+</footer>
+
+<dialog class="lightbox" data-lightbox aria-label="Full size capture" closedby="any">
+  <form method="dialog"><button type="submit" class="lightbox__close">Close</button></form>
+  <button type="button" class="lightbox__zoom" aria-label="Actual size" aria-pressed="false" data-lightbox-zoom><img alt="" data-lightbox-img></button>
+  <p class="lightbox__hint">Click or tap the capture for actual size.</p>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,431 @@
+/*
+  site.css
+  macmonitor.dev
+
+  One dark theme, matched to Mac Monitor's own dark UI and the blue of its
+  icon. System fonts only: SF Pro and SF Mono on a Mac, so the page loads
+  nothing from a third party. The app captures carry macOS's own window
+  shadow and corners, so they sit on the page without frames.
+
+  Written for WebKit as much as Chromium: no CSS nesting (Safari before
+  17.2 drops relaxed nesting), max-width media queries rather than range
+  syntax (Safari before 16.4), prefixed backdrop filters, safe-area insets
+  for viewport-fit=cover, and hover effects only where a pointer can hover.
+
+  Author: Brandon Dalton
+*/
+
+@layer reset, tokens, base, layout, components, utilities;
+
+/* ---------- Reset ---------- */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  img, svg, picture, video { display: block; max-width: 100%; height: auto; }
+  input, button { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  ul[class], ol[class] { list-style: none; padding: 0; }
+}
+
+/* ---------- Tokens ---------- */
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* Page */
+    --bg: #090E1A;
+    --bg-raised: #0F1627;
+    --line: #1E2A42;
+    --line-strong: #2D3B58;
+    --text: #EEF2F8;
+    --muted: #A3B0C6;
+    --faint: #7C8AA3;
+
+    /* Brand, from the app icon */
+    --accent: #4FA6FF;
+    --accent-fill: #0A6CDB;
+    --accent-fill-hover: #1A7AEA;
+    --ok: #5FD6A4;
+
+    /* Type */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Scale: a perfect fourth, fluid between 360 and 1440 px wide */
+    --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+    --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+    --step-1: clamp(1.2rem, 1.12rem + 0.35vw, 1.42rem);
+    --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.1rem);
+    --step-3: clamp(2rem, 1.55rem + 2vw, 3.1rem);
+    --step-4: clamp(2.5rem, 1.7rem + 3.6vw, 4.6rem);
+
+    /* Space and shape */
+    --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+    --section: clamp(5rem, 3.5rem + 7vw, 9rem);
+    --radius-m: 14px;
+    --radius-s: 8px;
+    --header-h: 60px;
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+  html:has(dialog[open]) { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    /* With viewport-fit=cover, keep content clear of the notch in landscape. */
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    background: var(--bg);
+    color: var(--text);
+    font: 400 var(--step-0)/1.55 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  p, li, dd, figcaption { text-wrap: pretty; }
+
+  a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { color: #8CC4FF; }
+
+  code { font-family: var(--font-mono); font-size: 0.88em; }
+  :is(p, li, dd) code { color: var(--text); background: var(--bg-raised); border: 1px solid var(--line); border-radius: 6px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: rgb(79 166 255 / 0.4); }
+}
+
+/* ---------- Layout ---------- */
+@layer layout {
+  .wrap { width: min(100% - 2 * var(--gutter), 1080px); margin-inline: auto; }
+  .wrap--wide { width: min(100% - 2 * var(--gutter), 1320px); }
+
+  .section { padding-block-start: var(--section); }
+  .section__head { text-align: center; margin-block-end: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
+  .section__head h2 { font-size: var(--step-3); line-height: 1.08; letter-spacing: -0.028em; font-weight: 700; }
+  .section__head p { margin: 1rem auto 0; max-width: 58ch; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+
+  /* Skip link */
+  .skip-link {
+    position: absolute; inset-inline-start: 1rem; inset-block-start: -4rem; z-index: 100;
+    background: var(--accent-fill); color: #fff; padding: 0.6rem 1rem; border-radius: var(--radius-s);
+  }
+  .skip-link:focus { inset-block-start: 1rem; }
+
+  /* Header */
+  .site-header {
+    position: -webkit-sticky; position: sticky; top: 0; z-index: 50;
+    background: rgb(9 14 26 / 0.78);
+    -webkit-backdrop-filter: saturate(1.6) blur(18px);
+    backdrop-filter: saturate(1.6) blur(18px);
+    border-block-end: 1px solid var(--line);
+  }
+  .site-header__bar { height: var(--header-h); display: flex; align-items: center; gap: 1.5rem; }
+  .brand {
+    display: flex; align-items: center; gap: 0.6rem; margin-inline-end: auto;
+    color: var(--text); text-decoration: none; font-weight: 600; font-size: 1.02rem; letter-spacing: -0.01em;
+  }
+  .brand:hover { color: var(--text); }
+  .nav-list { display: flex; gap: 1.6rem; font-size: 0.94rem; }
+  .nav-list a { color: var(--muted); text-decoration: none; padding-block: 0.4rem; position: relative; }
+  .nav-list a:hover, .nav-list a[aria-current] { color: var(--text); }
+  .nav-list a[aria-current]::after {
+    content: ""; position: absolute; inset-inline: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--accent);
+  }
+  @media (max-width: 819.98px) { .nav-list { display: none; } }
+
+  /* Buttons */
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.4rem;
+    border-radius: 12px; background: var(--accent-fill); color: #fff; font-weight: 600; text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+  .button:hover { background: var(--accent-fill-hover); color: #fff; }
+  .button:active { transform: translateY(1px); }
+  .button--small { min-height: 36px; padding: 0 0.95rem; font-size: 0.9rem; border-radius: 10px; }
+  .button--quiet { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .button--quiet:hover { background: var(--bg-raised); color: var(--text); }
+
+  /* Copy field */
+  .copy-field {
+    display: inline-flex; align-items: center; gap: 0.25rem; min-height: 48px; padding: 0 0.35rem 0 1rem;
+    border-radius: 12px; background: var(--bg-raised); box-shadow: inset 0 0 0 1px var(--line-strong);
+    max-width: 100%;
+  }
+  .copy-field code {
+    /* The field is the box, so the inline code style (a list item matches it) is cleared. */
+    background: none; border: 0; border-radius: 0; padding: 0;
+    min-width: 0; font-size: 0.9rem; color: var(--text); white-space: nowrap;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .copy-field code::-webkit-scrollbar { display: none; }
+  .copy-field__button {
+    flex: none; min-height: 36px; min-width: 4.6rem; padding: 0 0.8rem; border-radius: 9px;
+    font-size: 0.85rem; font-weight: 600; color: var(--muted);
+  }
+  .copy-field__button:hover { color: var(--text); background: var(--line); }
+  .copy-field__button[data-done] { color: var(--ok); }
+  /* minmax(0, 1fr): a grid item is never narrower than its content, so a long command would widen the page. */
+  .commands { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .commands .copy-field { display: flex; justify-content: space-between; min-height: 44px; }
+  /* On a phone, a listed command wraps instead of scrolling, so commands that start alike can be told apart. */
+  @media (max-width: 599.98px) {
+    .commands .copy-field { padding-block: 0.45rem; }
+    .commands .copy-field code { white-space: normal; overflow-wrap: break-word; overflow-x: visible; line-height: 1.45; }
+  }
+
+  /* Hero */
+  .hero { padding-block-start: clamp(3.5rem, 2rem + 6vw, 7rem); }
+  .hero__intro { text-align: center; }
+  .hero__icon { width: clamp(72px, 60px + 3vw, 104px); margin: 0 auto 1.75rem; filter: drop-shadow(0 18px 40px rgb(10 108 219 / 0.35)); }
+  .hero h1 {
+    max-width: 17ch; margin-inline: auto;
+    font-size: var(--step-4); line-height: 1.02; letter-spacing: -0.038em; font-weight: 700;
+  }
+  .lede { max-width: 62ch; margin: 1.5rem auto 0; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+  .lede--detail { margin-block-start: 1rem; font-size: var(--step-0); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-block-start: 2.25rem; }
+  .fineprint { margin-block-start: 1rem; color: var(--faint); font-size: var(--step--1); }
+
+  /* Captures: real windows, shadows included, opened full size on click */
+  .shot { display: block; width: 100%; cursor: zoom-in; border-radius: var(--radius-m); transition: transform 0.25s ease; }
+  .shot img { width: 100%; }
+  @media (hover: hover) and (pointer: fine) {
+    .shot:hover { transform: translateY(-2px); }
+  }
+
+  /*
+    Clips: a still poster with the video stacked on it. The video stays
+    transparent until its first frame plays, so the poster shows while it
+    loads, when motion is reduced, and when autoplay is refused.
+  */
+  .clip {
+    position: relative; display: grid; overflow: hidden; isolation: isolate;
+    border-radius: var(--radius-m); background: var(--bg-raised);
+    box-shadow: 0 0 0 1px var(--line-strong), 0 40px 80px -40px rgb(0 0 0 / 0.9);
+  }
+  .clip__poster, .clip__video { grid-area: 1 / 1; width: 100%; }
+  .clip__poster img { width: 100%; }
+  .clip__video { opacity: 0; transition: opacity 0.35s ease; }
+  .clip[data-ready] .clip__video { opacity: 1; }
+  .clip__controls { position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 1; display: flex; gap: 0.4rem; }
+  .clip__button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-width: 36px; min-height: 36px;
+    border-radius: 999px; background: rgb(9 14 26 / 0.74); color: var(--text); font-size: 0.82rem; font-weight: 600;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  }
+  .clip__button:hover { background: rgb(15 22 39 / 0.92); }
+  .clip__toggle { padding: 0 0.9rem 0 0.75rem; }
+  .clip__icon { width: 12px; height: 12px; fill: currentColor; }
+  .clip[data-playing] .clip__icon--play, .clip:not([data-playing]) .clip__icon--pause { display: none; }
+  .clip--screen { border-radius: 12px; }
+  @media (max-width: 599.98px) {
+    .clip { border-radius: 10px; }
+    .clip__controls { right: 0.5rem; bottom: 0.5rem; }
+  }
+
+  /* The hero stage: the trace clip on a soft glow */
+  .stage { position: relative; margin-block-start: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
+  .stage::before {
+    content: ""; position: absolute; inset: 6% 6% 14%; z-index: -1; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(10 108 219 / 0.3), transparent); filter: blur(40px);
+  }
+  .stage figcaption { max-width: 62ch; margin: 1.25rem auto 0; text-align: center; color: var(--faint); font-size: var(--step--1); }
+
+  .talk {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1.5rem;
+    margin-block-start: clamp(3rem, 2rem + 3vw, 5rem); padding: 1rem 1.5rem;
+    border-radius: var(--radius-m); background: var(--bg-raised); box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--muted); font-size: 0.95rem; text-align: center;
+  }
+  .talk strong { color: var(--text); font-weight: 600; }
+  .talk__links { display: flex; gap: 1.25rem; font-weight: 600; }
+  /* The slide's comparison of ProcMon and Mac Monitor, on its own below Install. */
+  .compare__figure .shot { background: #000; overflow: hidden; }
+  .compare__figure figcaption { max-width: 62ch; margin: 1.25rem auto 0; text-align: center; color: var(--faint); font-size: var(--step--1); }
+
+  /* Install */
+  .install { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 2.5rem 4rem; }
+  .install h3 { font-size: var(--step-1); font-weight: 650; letter-spacing: -0.015em; margin-block-end: 1rem; }
+  .install__get > p { margin-block-start: 1rem; color: var(--muted); }
+  .install__note { margin-block-start: 1rem; color: var(--muted); font-size: 0.95rem; }
+
+  .specs { display: grid; gap: 0.5rem; margin-block-start: 1.5rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--line); }
+  .specs div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; }
+  .specs dt { color: var(--faint); }
+  .specs dd { color: var(--text); }
+  .specs--wide div { grid-template-columns: 10rem minmax(0, 1fr); }
+  @media (max-width: 599.98px) { .specs div, .specs--wide div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
+
+  .steps { counter-reset: step; display: grid; gap: 0.9rem; }
+  .steps li { counter-increment: step; position: relative; padding-inline-start: 2.75rem; min-height: 1.75rem; color: var(--muted); }
+  .steps li strong { color: var(--text); font-weight: 600; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: -0.1rem;
+    display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+    background: var(--bg-raised); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); font-weight: 600; font-size: 0.85rem;
+  }
+
+  /* An install step's extra clicks on a newer macOS, folded under it. */
+  .steps__more { margin-block-start: 0.5rem; }
+  .steps__more summary { cursor: pointer; width: -webkit-fit-content; width: fit-content; color: var(--accent); font-size: 0.94rem; }
+  .steps__more summary:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+  .steps__more ol { margin: 0.6rem 0 0; padding-inline-start: 1.25rem; list-style: decimal; display: grid; gap: 0.35rem; font-size: 0.94rem; }
+  .steps__more ol li { padding: 0; min-height: 0; counter-increment: none; }
+  .steps__more ol li::before { content: none; }
+  .disclosures { display: grid; margin-block-start: 3rem; border-block: 1px solid var(--line); }
+  .disclosures details + details { border-block-start: 1px solid var(--line); }
+  .disclosures summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; padding-block: 0.8rem;
+    cursor: pointer; font-weight: 600; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  .disclosures summary::-webkit-details-marker { display: none; }
+  .disclosures summary::after {
+    content: ""; flex: none; width: 8px; height: 8px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+    transform: rotate(45deg); transition: transform 0.15s;
+  }
+  .disclosures details[open] summary::after { transform: rotate(-135deg); }
+  .disclosures details > :not(summary) { margin-block-end: 1.25rem; color: var(--muted); }
+  .disclosures .specs { margin-block-start: 0; padding-block-start: 0; border: 0; }
+
+  /* Command line */
+  .cli { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: center; }
+  @media (max-width: 979.98px) { .cli { grid-template-columns: minmax(0, 1fr); } }
+  .cli__text h2 { max-width: 14ch; font-size: var(--step-3); line-height: 1.08; letter-spacing: -0.028em; }
+  .cli__text > p:first-of-type { margin-block: 1rem 1.75rem; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+
+  /* Features: text beside a capture, alternating sides */
+  .feature {
+    display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.5fr);
+    gap: clamp(2rem, 1rem + 3.5vw, 4.5rem); align-items: center;
+  }
+  .feature + .feature { margin-block-start: clamp(4rem, 2.5rem + 6vw, 8rem); }
+  .feature--flip { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.75fr); }
+  .feature--flip .feature__text { order: 2; }
+  @media (max-width: 899.98px) {
+    .feature, .feature--flip { grid-template-columns: minmax(0, 1fr); }
+    .feature--flip .feature__text { order: 0; }
+  }
+  .feature__text h2, .feature__text h3 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.022em; line-height: 1.12; }
+  .feature__text > p { margin-block-start: 0.85rem; color: var(--muted); }
+  .ticks { display: grid; gap: 0.6rem; margin-block-start: 1.25rem; font-size: 0.95rem; color: var(--muted); }
+  .ticks li { position: relative; padding-inline-start: 1.35rem; }
+  .ticks li::before { content: ""; position: absolute; left: 0.1rem; top: 0.5em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+  .feature__inset {
+    margin-block-start: 1.75rem; border-radius: var(--radius-m); overflow: hidden;
+    box-shadow: 0 0 0 1px var(--line-strong), 0 30px 60px -30px rgb(0 0 0 / 0.8);
+  }
+  .feature__media { min-width: 0; }
+
+  /* Tabs */
+  .tabs__list {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; width: -webkit-fit-content; width: fit-content; max-width: 100%;
+    margin: 0 auto 1rem; padding: 0.25rem;
+    border-radius: 999px; background: var(--bg-raised); box-shadow: inset 0 0 0 1px var(--line);
+  }
+  /* Padding narrows with the viewport, so a strip of four tabs stays on one line on a phone. */
+  .tabs__list button { min-height: 36px; padding: 0 clamp(0.55rem, 2.6vw, 1rem); border-radius: 999px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+  .tabs__list button:hover { color: var(--text); }
+  .tabs__list button[aria-selected="true"] { background: var(--line-strong); color: var(--text); }
+  @media (max-width: 359.98px) { .tabs__list { gap: 0.1rem; } .tabs__list button { padding-inline: 0.45rem; font-size: 0.84rem; } }
+
+  /* More features */
+  .facts-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 2rem 2.5rem;
+    margin-block-start: clamp(4rem, 2.5rem + 5vw, 7rem); padding-block-start: 2rem; border-block-start: 1px solid var(--line);
+  }
+  .facts-row h3 { font-size: 1.02rem; font-weight: 650; }
+  .facts-row p { margin-block-start: 0.35rem; color: var(--muted); font-size: 0.95rem; }
+
+  /*
+    Lightbox: the capture fitted to the screen. Selecting it switches to
+    actual size, where the dialog fills the screen and scrolls, so a phone
+    can pan across a capture at a readable size.
+  */
+  .lightbox {
+    margin: auto; width: -webkit-fit-content; width: fit-content; max-width: 96vw; max-height: 94vh; max-height: 94dvh;
+    padding: 0; border: 0; background: transparent; color: var(--text); overflow: visible;
+  }
+  .lightbox::backdrop { background: rgb(3 6 14 / 0.9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .lightbox img { max-width: 96vw; max-height: 84vh; max-height: 84dvh; width: auto; height: auto; cursor: zoom-in; }
+  .lightbox__zoom { display: block; margin-inline: auto; border-radius: var(--radius-s); }
+  .lightbox form { position: absolute; top: -2.75rem; right: 0; }
+  .lightbox__hint { margin-block-start: 0.75rem; text-align: center; color: var(--faint); font-size: var(--step--1); }
+  .lightbox__close { min-height: 36px; padding: 0 1rem; border-radius: 999px; background: var(--line-strong); color: var(--text); font-weight: 600; font-size: 0.9rem; }
+
+  .lightbox[open].is-actual {
+    position: fixed; inset: 0; display: flex; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 3.5rem) calc(env(safe-area-inset-right, 0px) + 1rem) calc(env(safe-area-inset-bottom, 0px) + 1rem) calc(env(safe-area-inset-left, 0px) + 1rem);
+    overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: rgb(3 6 14 / 0.6);
+  }
+  .lightbox.is-actual .lightbox__zoom { flex: none; margin: auto; }
+  .lightbox.is-actual img { width: var(--actual-width, 1344px); max-width: none; max-height: none; cursor: zoom-out; }
+  .lightbox.is-actual form { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 0.75rem); right: calc(env(safe-area-inset-right, 0px) + 0.75rem); z-index: 1; }
+  .lightbox.is-actual .lightbox__hint { display: none; }
+
+  /* Logo links: GitHub and Homebrew, in the header and beside the downloads */
+  .logo-icon { width: 1.15em; height: 1.15em; flex: none; }
+  .button .logo-icon { margin-inline-end: 0.55rem; }
+  .logo-links { display: flex; gap: 0.15rem; list-style: none; padding: 0; margin: 0; }
+  .logo-links a {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
+    color: var(--muted); font-size: 1.3rem;
+  }
+  .logo-links a:hover { color: var(--text); background: var(--bg-raised); }
+  .actions + .actions { margin-block-start: 0.75rem; }
+  /* On a phone the header keeps only the GitHub logo, so the name stays on one line; the download section has both. */
+  @media (max-width: 479.98px) {
+    .site-header__bar { gap: 0.75rem; }
+    .logo-links li + li { display: none; }
+  }
+
+  /* Research and talks */
+  .reading { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2.5rem 3rem; }
+  .reading__group h3 { font-size: 1.02rem; font-weight: 650; padding-block-end: 0.75rem; border-block-end: 1px solid var(--line); }
+  .reading__group ul { list-style: none; padding: 0; margin: 0; }
+  .reading__group li { padding-block: 0.85rem; border-block-end: 1px solid var(--line); }
+  .reading__group a { font-weight: 600; text-decoration: none; line-height: 1.35; }
+  .reading__group a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+  .reading__meta { display: block; margin-block-start: 0.3rem; color: var(--muted); font-size: 0.9rem; }
+
+  /* Download */
+  .download { padding-block-end: var(--section); }
+  .download__inner { text-align: center; }
+  .download__inner img { margin: 0 auto 1.5rem; filter: drop-shadow(0 18px 40px rgb(10 108 219 / 0.35)); }
+  .download__inner h2 { font-size: var(--step-3); letter-spacing: -0.028em; line-height: 1.08; }
+  .download__inner > p:first-of-type { margin-block-start: 0.75rem; color: var(--muted); font-size: var(--step-1); }
+
+  /* Footer */
+  .site-footer {
+    border-block-start: 1px solid var(--line); padding-block: 2rem calc(3rem + env(safe-area-inset-bottom, 0px));
+    color: var(--faint); font-size: 0.9rem;
+  }
+  .site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+  .site-footer__inner ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; }
+  .site-footer__inner a { display: inline-block; padding-block: 0.35rem; color: var(--muted); text-decoration: none; }
+  .site-footer__inner a:hover { color: var(--text); }
+  .site-footer__inner p a { display: inline; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
+  .site-footer__inner p a:hover { color: var(--text); }
+}
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
