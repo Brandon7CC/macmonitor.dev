@@ -2,7 +2,7 @@
 <!--
   macmonitor.dev home page
   Follows the README: overview, install, command line, features, telemetry schema.
-  Every picture and clip is a capture of Mac Monitor 3.3 running on macOS 27.
+  Every picture and clip is a capture of Mac Monitor 3.4 running on macOS 27.
   Clips are muted loops: HEVC with an H.264 fallback, smaller files for phones.
   Author: Brandon Dalton
 -->
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="module" src="assets/js/site.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mac Monitor","operatingSystem":"macOS 13.1 or later","applicationCategory":"SecurityApplication","softwareVersion":"3.3.0","license":"https://opensource.org/license/bsd-3-clause","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/Brandon7CC/mac-monitor/releases/latest","author":{"@type":"Person","name":"Brandon Dalton","url":"https://github.com/Brandon7CC"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mac Monitor","operatingSystem":"macOS 13.1 or later","applicationCategory":"SecurityApplication","softwareVersion":"3.4.0","license":"https://opensource.org/license/bsd-3-clause","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/Brandon7CC/mac-monitor/releases/latest","author":{"@type":"Person","name":"Brandon Dalton","url":"https://github.com/Brandon7CC"}}
 </script>
 </head>
 <body>
@@ -69,7 +69,7 @@
     <p class="lede">Endpoint Security (ES) events, network flows and XProtect scans for security research and malware triage.</p>
     <p class="lede lede--detail">Mac Monitor records and enriches up to 52 event types, depending on your version of macOS, from process, file, memory and XPC events to logins, authorization, privacy changes and background items, and helps you surface only the ones that matter.</p>
     <div class="actions">
-      <a class="button" href="https://github.com/Brandon7CC/mac-monitor/releases/latest/download/Mac-Monitor.pkg">Download Mac Monitor 3.3</a>
+      <a class="button" href="https://github.com/Brandon7CC/mac-monitor/releases/latest/download/Mac-Monitor.pkg">Download Mac Monitor 3.4</a>
       <div class="copy-field" data-copy="brew install --cask mac-monitor">
         <code>brew install --cask mac-monitor</code>
         <button type="button" class="copy-field__button" aria-label="Copy the Homebrew command">Copy</button>
@@ -198,6 +198,8 @@
         <li class="copy-field" data-copy="sudo macmonitor stream exec fork exit"><code>sudo macmonitor stream exec fork exit</code><button type="button" class="copy-field__button" aria-label="Copy: stream exec, fork and exit">Copy</button></li>
         <li class="copy-field" data-copy="sudo macmonitor stream new_flow flow_closed"><code>sudo macmonitor stream new_flow flow_closed</code><button type="button" class="copy-field__button" aria-label="Copy: stream network flows">Copy</button></li>
         <li class="copy-field" data-copy="sudo macmonitor stream close exec --yara-scan"><code>sudo macmonitor stream close exec --yara-scan</code><button type="button" class="copy-field__button" aria-label="Copy: stream with XProtect scans">Copy</button></li>
+        <li class="copy-field" data-copy="sudo macmonitor stream --tree $$"><code>sudo macmonitor stream --tree $$</code><button type="button" class="copy-field__button" aria-label="Copy: stream this shell and every process it launches">Copy</button></li>
+        <li class="copy-field" data-copy="sudo macmonitor stream exec --for 1h --summary run.json"><code>sudo macmonitor stream exec --for 1h --summary run.json</code><button type="button" class="copy-field__button" aria-label="Copy: stream for an hour and write a summary">Copy</button></li>
         <li class="copy-field" data-copy="sudo macmonitor stream --indicator 'Property list modified'"><code>sudo macmonitor stream --indicator 'Property list modified'</code><button type="button" class="copy-field__button" aria-label="Copy: stream one indicator's events">Copy</button></li>
         <li class="copy-field" data-copy="sudo macmonitor stream --json --predicate 'indicators.@count &gt; 0'"><code>sudo macmonitor stream --json --predicate 'indicators.@count &gt; 0'</code><button type="button" class="copy-field__button" aria-label="Copy: stream only indicator hits as JSON">Copy</button></li>
         <li class="copy-field" data-copy="sudo macmonitor indicators import my-indicators.json"><code>sudo macmonitor indicators import my-indicators.json</code><button type="button" class="copy-field__button" aria-label="Copy: import your own indicators">Copy</button></li>
@@ -464,7 +466,7 @@
   <article class="wrap wrap--wide feature" aria-labelledby="f-facts">
     <div class="feature__text">
       <h3 id="f-facts">Event Facts</h3>
-      <p>Double click any event for its metadata, script, property list, correlated events, process group and JSON. The sidebar shows the process's lineage: click any process to open its facts.</p>
+      <p>Double click any event for its metadata, script, property list, correlated events, process group and JSON. The sidebar shows the process's lineage, with each process's PID, user and signer: click any process to open its facts.</p>
       <ul class="ticks">
         <li>A background item added gets a PLIST tab when Mac Monitor could read its file, and so does one removed while its file is still there: the launchd plist of an agent or daemon, or the Info.plist of an app or login item, read when the event was recorded. Binary plists are shown as XML.</li>
         <li>With no script file, the Script tab shows code passed on the command line, such as <code>osascript -e</code> or <code>bash -c</code>.</li>
@@ -528,6 +530,8 @@
       <p>Predicates that point out events worth a look. 48 ship by default, each with a severity and an ATT&amp;CK tactic. Change Mac Monitor's own or write your own.</p>
       <ul class="ticks">
         <li>They run in the Security Extension, so every record and every <code>macmonitor</code> stream lists what it matched.</li>
+        <li>One can match one event, a sequence of events, or a threshold: the same match many times within a window.</li>
+        <li>Write a predicate as text or build it from rows, and name a set of values once as a collection for any predicate to use.</li>
         <li>Import and export them, or restore the defaults.</li>
       </ul>
     </div>
@@ -693,7 +697,7 @@
 <section id="download" class="section download" aria-labelledby="download-title">
   <div class="wrap download__inner">
     <img src="assets/img/icon512.png" alt="" width="112" height="112" loading="lazy">
-    <h2 id="download-title">Get Mac Monitor 3.3</h2>
+    <h2 id="download-title">Get Mac Monitor 3.4</h2>
     <p>Free and open source under the BSD 3-Clause License.</p>
     <div class="actions">
       <a class="button" href="https://github.com/Brandon7CC/mac-monitor/releases/latest/download/Mac-Monitor.pkg">Download the installer</a>
