@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="module" src="assets/js/site.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mac Monitor","operatingSystem":"macOS 13.1 or later","applicationCategory":"SecurityApplication","softwareVersion":"3.4.0","license":"https://opensource.org/license/bsd-3-clause","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/Brandon7CC/mac-monitor/releases/latest","author":{"@type":"Person","name":"Brandon Dalton","url":"https://github.com/Brandon7CC"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mac Monitor","operatingSystem":"macOS 13.1 or later","applicationCategory":"SecurityApplication","softwareVersion":"3.4.1","license":"https://opensource.org/license/bsd-3-clause","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/Brandon7CC/mac-monitor/releases/latest","author":{"@type":"Person","name":"Brandon Dalton","url":"https://github.com/Brandon7CC"}}
 </script>
 </head>
 <body>
@@ -469,7 +469,7 @@
       <p>Double click any event for its metadata, script, property list, correlated events, process group and JSON. The sidebar shows the process's lineage, with each process's PID and user, and its signer when that isn't Apple: click any process to open its facts.</p>
       <ul class="ticks">
         <li>A background item added gets a PLIST tab when Mac Monitor could read its file, and so does one removed while its file is still there: the launchd plist of an agent or daemon, or the Info.plist of an app or login item, read when the event was recorded. Binary plists are shown as XML.</li>
-        <li>Hold Command and click a file path to show the file in the Finder.</li>
+        <li>Hold Command to underline the file paths that are on this Mac, then click one to show it in the Finder.</li>
         <li>With no script file, the Script tab shows code passed on the command line, such as <code>osascript -e</code> or <code>bash -c</code>.</li>
         <li>Correlation links every event a process caused to it, with a summary.</li>
         <li>The process group shows each exec with indicator cards for what they matched.</li>
