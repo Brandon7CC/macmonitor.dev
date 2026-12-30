@@ -304,8 +304,7 @@
   /* Command line */
   .cli { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: center; }
   @media (max-width: 979.98px) { .cli { grid-template-columns: minmax(0, 1fr); } }
-  .cli__text h2 { max-width: 14ch; font-size: var(--step-3); line-height: 1.08; letter-spacing: -0.028em; }
-  .cli__text > p:first-of-type { margin-block: 1rem 1.75rem; color: var(--muted); }
+  .cli__text > p:first-of-type { margin-block: 0.85rem 1.25rem; color: var(--muted); }
 
   /* Features: text beside a capture, alternating sides */
   .feature {
@@ -319,7 +318,7 @@
     .feature, .feature--flip { grid-template-columns: minmax(0, 1fr); }
     .feature--flip .feature__text { order: 0; }
   }
-  .feature__text h2, .feature__text h3 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.022em; line-height: 1.12; }
+  .feature__text h2, .feature__text h3, .cli__text h2 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.022em; line-height: 1.12; }
   .feature__text > p { margin-block-start: 0.85rem; color: var(--muted); }
   .ticks { display: grid; gap: 0.6rem; margin-block-start: 1.25rem; font-size: 0.95rem; color: var(--muted); }
   .ticks li { position: relative; padding-inline-start: 1.35rem; }
