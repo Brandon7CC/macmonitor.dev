@@ -201,13 +201,18 @@
         <li class="copy-field" data-copy="sudo macmonitor stream --tree $$"><code>sudo macmonitor stream --tree $$</code><button type="button" class="copy-field__button" aria-label="Copy: stream this shell and every process it launches">Copy</button></li>
         <li class="copy-field" data-copy="sudo macmonitor stream exec --for 1h --summary run.json"><code>sudo macmonitor stream exec --for 1h --summary run.json</code><button type="button" class="copy-field__button" aria-label="Copy: stream for an hour and write a summary">Copy</button></li>
         <li class="copy-field" data-copy="sudo macmonitor stream --indicator 'Property list modified'"><code>sudo macmonitor stream --indicator 'Property list modified'</code><button type="button" class="copy-field__button" aria-label="Copy: stream one indicator's events">Copy</button></li>
-        <li class="copy-field" data-copy="sudo macmonitor stream --json --predicate 'indicators.@count &gt; 0'"><code>sudo macmonitor stream --json --predicate 'indicators.@count &gt; 0'</code><button type="button" class="copy-field__button" aria-label="Copy: stream only indicator hits as JSON">Copy</button></li>
-        <li class="copy-field" data-copy="sudo macmonitor indicators import my-indicators.json"><code>sudo macmonitor indicators import my-indicators.json</code><button type="button" class="copy-field__button" aria-label="Copy: import your own indicators">Copy</button></li>
-        <li class="copy-field" data-copy="sudo macmonitor stream exec --target '/curl$' --for 10m"><code>sudo macmonitor stream exec --target '/curl$' --for 10m</code><button type="button" class="copy-field__button" aria-label="Copy: stream curl's execs for ten minutes">Copy</button></li>
-        <li class="copy-field" data-copy="sudo macmonitor stream exec --predicate 'ANY event.exec.args CONTAINS[c] &quot;token&quot;'"><code>sudo macmonitor stream exec --predicate 'ANY event.exec.args CONTAINS[c] "token"'</code><button type="button" class="copy-field__button" aria-label="Copy: stream execs whose arguments contain token">Copy</button></li>
-        <li class="copy-field" data-copy="macmonitor status"><code>macmonitor status</code><button type="button" class="copy-field__button" aria-label="Copy: show versions and readiness">Copy</button></li>
-        <li class="copy-field" data-copy="macmonitor validate trace.jsonl"><code>macmonitor validate trace.jsonl</code><button type="button" class="copy-field__button" aria-label="Copy: validate a trace">Copy</button></li>
       </ul>
+      <details class="commands__more">
+        <summary><span class="commands__closed">Show all 12 commands</span><span class="commands__open">Show fewer commands</span></summary>
+        <ul class="commands">
+          <li class="copy-field" data-copy="sudo macmonitor stream --json --predicate 'indicators.@count &gt; 0'"><code>sudo macmonitor stream --json --predicate 'indicators.@count &gt; 0'</code><button type="button" class="copy-field__button" aria-label="Copy: stream only indicator hits as JSON">Copy</button></li>
+          <li class="copy-field" data-copy="sudo macmonitor indicators import my-indicators.json"><code>sudo macmonitor indicators import my-indicators.json</code><button type="button" class="copy-field__button" aria-label="Copy: import your own indicators">Copy</button></li>
+          <li class="copy-field" data-copy="sudo macmonitor stream exec --target '/curl$' --for 10m"><code>sudo macmonitor stream exec --target '/curl$' --for 10m</code><button type="button" class="copy-field__button" aria-label="Copy: stream curl's execs for ten minutes">Copy</button></li>
+          <li class="copy-field" data-copy="sudo macmonitor stream exec --predicate 'ANY event.exec.args CONTAINS[c] &quot;token&quot;'"><code>sudo macmonitor stream exec --predicate 'ANY event.exec.args CONTAINS[c] "token"'</code><button type="button" class="copy-field__button" aria-label="Copy: stream execs whose arguments contain token">Copy</button></li>
+          <li class="copy-field" data-copy="macmonitor status"><code>macmonitor status</code><button type="button" class="copy-field__button" aria-label="Copy: show versions and readiness">Copy</button></li>
+          <li class="copy-field" data-copy="macmonitor validate trace.jsonl"><code>macmonitor validate trace.jsonl</code><button type="button" class="copy-field__button" aria-label="Copy: validate a trace">Copy</button></li>
+        </ul>
+      </details>
       <p class="fineprint">Install it from Settings, Command Line, which also has switches, off by default, to stream and to change mutes and indicators without <code>sudo</code>. <code>macmonitor status</code> shows the versions and what the Security Extension still needs, and exits nonzero until it's ready. <code>macmonitor help &lt;command&gt;</code> covers every option.</p>
     </div>
     <figure class="cli__shot" data-tabs>

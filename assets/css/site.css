@@ -176,6 +176,10 @@
   /* minmax(0, 1fr): a grid item is never narrower than its content, so a long command would widen the page. */
   .commands { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .commands .copy-field { display: flex; justify-content: space-between; min-height: 44px; }
+  /* The commands past the first six, folded under them. */
+  .commands__more { margin-block-start: 0.75rem; }
+  .commands__more .commands { margin-block-start: 0.75rem; }
+  .commands__more[open] .commands__closed, .commands__more:not([open]) .commands__open { display: none; }
   /* On a phone, a listed command wraps instead of scrolling, so commands that start alike can be told apart. */
   @media (max-width: 599.98px) {
     .commands .copy-field { padding-block: 0.45rem; }
@@ -277,8 +281,8 @@
 
   /* An install step's extra clicks on a newer macOS, folded under it. */
   .steps__more { margin-block-start: 0.5rem; }
-  .steps__more summary { cursor: pointer; width: -webkit-fit-content; width: fit-content; color: var(--accent); font-size: 0.94rem; }
-  .steps__more summary:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+  .steps__more summary, .commands__more summary { cursor: pointer; width: -webkit-fit-content; width: fit-content; color: var(--accent); font-size: 0.94rem; }
+  .steps__more summary:hover, .commands__more summary:hover { text-decoration: underline; text-underline-offset: 0.18em; }
   .steps__more ol { margin: 0.6rem 0 0; padding-inline-start: 1.25rem; list-style: decimal; display: grid; gap: 0.35rem; font-size: 0.94rem; }
   .steps__more ol li { padding: 0; min-height: 0; counter-increment: none; }
   .steps__more ol li::before { content: none; }
@@ -301,7 +305,7 @@
   .cli { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: center; }
   @media (max-width: 979.98px) { .cli { grid-template-columns: minmax(0, 1fr); } }
   .cli__text h2 { max-width: 14ch; font-size: var(--step-3); line-height: 1.08; letter-spacing: -0.028em; }
-  .cli__text > p:first-of-type { margin-block: 1rem 1.75rem; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+  .cli__text > p:first-of-type { margin-block: 1rem 1.75rem; color: var(--muted); }
 
   /* Features: text beside a capture, alternating sides */
   .feature {
