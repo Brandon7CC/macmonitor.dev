@@ -84,7 +84,7 @@
         <source type="image/avif" media="(max-width: 700px)" srcset="assets/video/trace-sm-poster.avif">
         <source type="image/avif" srcset="assets/video/trace-poster.avif">
         <img src="assets/video/trace-poster.jpg" width="1920" height="1160" fetchpriority="high" decoding="async"
-             alt="A recording of Mac Monitor. Start begins a trace and events stream into the table while a fake font installer runs. Filtering to .fontd leaves the installer's hidden executable, marked orange for the indicators it matched. A double click opens its Event Facts, with its lineage from Terminal through zsh, and the indicators popover lists Hidden Mach-O executed and New executable, both medium severity.">
+             alt="A recording of Mac Monitor. Start begins a trace and events stream into the table while a fake font installer runs. Filtering to .fontd leaves the installer's hidden executable, marked orange for the indicators it matched. A double click opens its Event Facts, with its lineage from Finder through Terminal and zsh, and the indicators popover lists Hidden Mach-O executed and New executable, both medium severity.">
       </picture>
       <video class="clip__video" width="1920" height="1160" muted loop playsinline preload="none" aria-hidden="true">
         <source media="(max-width: 700px)" src="assets/video/trace-sm-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.B0"'>
@@ -326,8 +326,8 @@
           <picture>
             <source type="image/avif" srcset="assets/img/app/facts-metadata-1200.avif 1200w, assets/img/app/facts-metadata.avif 2644w"
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
-            <img src="assets/img/app/facts-metadata.png" width="2644" height="1628" loading="lazy" decoding="async"
-                 alt="Event Facts Metadata tab for the exec of .fontd. The sidebar shows its lineage from Launch Services through Terminal, login and zsh, each process with its PID, user and signer. Then message details, parent process zsh, start time and process age, PID, path, command line, an executable age of 0.23 seconds marked in orange, working directory, TTY and audit token.">
+            <img src="assets/img/app/facts-metadata.png" width="2644" height="1626" loading="lazy" decoding="async"
+                 alt="Event Facts Metadata tab for the exec of .fontd. The sidebar shows its lineage from Finder through Terminal, login and zsh, each process with its PID and user. Then message details, parent process zsh, start time and process age, PID, path, command line, an executable age of 0.03 seconds marked in orange, working directory, TTY and audit token.">
           </picture>
         </button>
       </div>
@@ -336,8 +336,8 @@
           <picture>
             <source type="image/avif" srcset="assets/img/app/facts-environment-1200.avif 1200w, assets/img/app/facts-environment.avif 2644w"
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
-            <img src="assets/img/app/facts-environment.png" width="2644" height="1626" loading="lazy" decoding="async"
-                 alt="Event Facts Metadata for an exec of curl run from zsh: code signing details, platform signed with its flags and certificate chain, then the Environment section. It reads 16 variables, 3 differ from zsh (2238), and lists FONTPACK_CHANNEL=beta, FONTPACK_UPDATER=/private/tmp/.fontd and HTTPS_PROXY=http://127.0.0.1:8080, with Show all 16 and a Filter field.">
+            <img src="assets/img/app/facts-environment.png" width="2644" height="1624" loading="lazy" decoding="async"
+                 alt="Event Facts Metadata for an exec of curl run from zsh: code signing details, platform signed with its flags and certificate chain, then the Environment section. It reads 16 variables, 3 differ from zsh (42099), and lists FONTPACK_CHANNEL=beta, FONTPACK_UPDATER=/private/tmp/.fontd and HTTPS_PROXY=http://127.0.0.1:8080, with Show all 16 and a Filter field.">
           </picture>
         </button>
       </div>
@@ -418,8 +418,8 @@
         <picture>
           <source type="image/avif" srcset="assets/img/app/facts-flow-1200.avif 1200w, assets/img/app/facts-flow.avif 2644w"
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
-          <img src="assets/img/app/facts-flow.png" width="2644" height="1222" loading="lazy" decoding="async"
-               alt="Event Facts for a NETWORK_FLOW_CLOSED from curl: outbound TCP over IPv4 to example.com at 172.66.147.243 port 443, 4,903 bytes in, 585 bytes out, open for 0.09 seconds.">
+          <img src="assets/img/app/facts-flow.png" width="2644" height="1262" loading="lazy" decoding="async"
+               alt="Event Facts for a NETWORK_FLOW_CLOSED from curl: outbound TCP over IPv4 to example.com at 172.66.147.243 port 443, 4,903 bytes in, 585 bytes out, open for 0.05 seconds.">
         </picture>
       </button>
     </figure>
@@ -445,8 +445,8 @@
           <picture>
             <source type="image/avif" srcset="assets/img/app/facts-xprotect-1200.avif 1200w, assets/img/app/facts-xprotect.avif 2644w"
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
-            <img src="assets/img/app/facts-xprotect.png" width="2644" height="1626" loading="lazy" decoding="async"
-                 alt="Event Facts for unzip's close of ~/Downloads/FontPack/install.sh, with its lineage from Terminal through login and zsh. The file is text and was modified, and the XProtect scan section reads 1 rule matched: OSX.eicar.com.i, rule EICAR, from XProtect 5377.">
+            <img src="assets/img/app/facts-xprotect.png" width="2644" height="1624" loading="lazy" decoding="async"
+                 alt="Event Facts for unzip's close of ~/Downloads/FontPack/install.sh, with its lineage from Finder through Terminal, login and zsh. The file is text and was modified, and the XProtect scan section reads 1 rule matched: OSX.eicar.com.i, rule EICAR, from XProtect 5380.">
           </picture>
         </button>
       </div>
@@ -466,9 +466,10 @@
   <article class="wrap wrap--wide feature" aria-labelledby="f-facts">
     <div class="feature__text">
       <h3 id="f-facts">Event Facts</h3>
-      <p>Double click any event for its metadata, script, property list, correlated events, process group and JSON. The sidebar shows the process's lineage, with each process's PID, user and signer: click any process to open its facts.</p>
+      <p>Double click any event for its metadata, script, property list, correlated events, process group and JSON. The sidebar shows the process's lineage, with each process's PID and user, and its signer when that isn't Apple: click any process to open its facts.</p>
       <ul class="ticks">
         <li>A background item added gets a PLIST tab when Mac Monitor could read its file, and so does one removed while its file is still there: the launchd plist of an agent or daemon, or the Info.plist of an app or login item, read when the event was recorded. Binary plists are shown as XML.</li>
+        <li>Hold Command and click a file path to show the file in the Finder.</li>
         <li>With no script file, the Script tab shows code passed on the command line, such as <code>osascript -e</code> or <code>bash -c</code>.</li>
         <li>Correlation links every event a process caused to it, with a summary.</li>
         <li>The process group shows each exec with indicator cards for what they matched.</li>
@@ -486,7 +487,7 @@
           <picture>
             <source type="image/avif" srcset="assets/img/app/facts-script-1200.avif 1200w, assets/img/app/facts-script.avif 2644w"
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
-            <img src="assets/img/app/facts-script.png" width="2644" height="1628" loading="lazy" decoding="async"
+            <img src="assets/img/app/facts-script.png" width="2644" height="1626" loading="lazy" decoding="async"
                  alt="Event Facts Script tab for zsh running FontPack Installer.command: the script's lines with syntax colors, including curl, codesign, osascript, dscl and plutil commands.">
           </picture>
         </button>
@@ -496,7 +497,7 @@
           <picture>
             <source type="image/avif" srcset="assets/img/app/facts-plist-1200.avif 1200w, assets/img/app/facts-plist.avif 2644w"
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
-            <img src="assets/img/app/facts-plist.png" width="2644" height="1626" loading="lazy" decoding="async"
+            <img src="assets/img/app/facts-plist.png" width="2644" height="1624" loading="lazy" decoding="async"
                  alt="Event Facts PLIST tab for a background item added by backgroundtaskmanagementd: ~/Library/LaunchAgents/com.fontpack.updater.plist as XML with syntax colors. Its Label is com.fontpack.updater, ProgramArguments runs /private/tmp/.fontd, RunAtLoad is true and StartInterval is 3600. The indicator button shows one match, the orange gears of the Background item added indicator.">
           </picture>
         </button>
@@ -506,8 +507,8 @@
           <picture>
             <source type="image/avif" srcset="assets/img/app/facts-correlation-1200.avif 1200w, assets/img/app/facts-correlation.avif 2644w"
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
-            <img src="assets/img/app/facts-correlation.png" width="2644" height="1626" loading="lazy" decoding="async"
-                 alt="Event Facts Correlation tab for curl: 15 events in 0.394 seconds, from mmaps of the curl executable, its xpc_connects and a uipc_connect to the create and close of /private/tmp/fontpack.html, its exit, and a new_flow and flow_closed to example.com port 443 with 4.9 KB in.">
+            <img src="assets/img/app/facts-correlation.png" width="2644" height="1624" loading="lazy" decoding="async"
+                 alt="Event Facts Correlation tab for curl: 15 events in 0.185 seconds, from mmaps of the curl executable, its xpc_connects and a uipc_connect to the create and close of /private/tmp/fontpack.html, its exit, and a new_flow and flow_closed to example.com port 443 with 4.9 KB in.">
           </picture>
         </button>
       </div>
@@ -516,8 +517,8 @@
           <picture>
             <source type="image/avif" srcset="assets/img/app/facts-groups-1200.avif 1200w, assets/img/app/facts-groups.avif 2644w"
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
-            <img src="assets/img/app/facts-groups.png" width="2644" height="1628" loading="lazy" decoding="async"
-                 alt="Event Facts Groups tab for process group 1564: 14 processes over 2 seconds. Indicator cards read New executable, Adhoc signed, Ran a script, Download tool twice, Hidden Mach-O executed, and Password checked with dscl, above a table of each process and its command line.">
+            <img src="assets/img/app/facts-groups.png" width="2644" height="1626" loading="lazy" decoding="async"
+                 alt="Event Facts Groups tab for process group 42069: 14 processes over 0.65 seconds. Indicator cards read New executable, Adhoc signed, Ran a script, Download tool twice, Hidden Mach-O executed, and Password checked with dscl, above a table of each process and its command line.">
           </picture>
         </button>
       </div>
@@ -544,10 +545,10 @@
       <div role="tabpanel" id="p-match" aria-labelledby="t-match">
         <button type="button" class="shot" data-zoom="assets/img/app/facts-indicators.avif" aria-label="View the matched indicators full size">
           <picture>
-            <source type="image/avif" srcset="assets/img/app/facts-indicators-1200.avif 1200w, assets/img/app/facts-indicators.avif 2826w"
+            <source type="image/avif" srcset="assets/img/app/facts-indicators-1200.avif 1200w, assets/img/app/facts-indicators.avif 2718w"
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
-            <img src="assets/img/app/facts-indicators.png" width="2826" height="1628" loading="lazy" decoding="async"
-                 alt="Event Facts for the exec of /private/tmp/.fontd, with its lineage from Terminal through login and zsh. A popover lists the indicators it matched and the value each one matched: Hidden Mach-O executed on the name .fontd, and New executable on an executable age of 238 milliseconds, both medium severity.">
+            <img src="assets/img/app/facts-indicators.png" width="2718" height="1626" loading="lazy" decoding="async"
+                 alt="Event Facts for the exec of /private/tmp/.fontd, with its lineage from Finder through Terminal, login and zsh. A popover lists the indicators it matched and the value each one matched: Hidden Mach-O executed on the name .fontd, and New executable on an executable age of 33 milliseconds, both medium severity.">
           </picture>
         </button>
       </div>
@@ -638,7 +639,7 @@
           <source type="image/avif" srcset="assets/img/app/settings-telemetry-schema-1200.avif 1200w, assets/img/app/settings-telemetry-schema.avif 2224w"
                   sizes="(max-width: 899.98px) 92vw, (max-width: 1440px) 60vw, 832px">
           <img src="assets/img/app/settings-telemetry-schema.png" width="2224" height="1634" loading="lazy" decoding="async"
-               alt="Settings, Telemetry Schema: the schema's version and identifier, with buttons to show, copy and save the schema and to validate a trace.">
+               alt="Settings, Telemetry Schema: telemetry 1.4.0, a JSON Schema 2020-12 document, with buttons to show, copy and save the schema and to validate a trace.">
         </picture>
       </button>
     </figure>
